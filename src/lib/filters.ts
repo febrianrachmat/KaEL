@@ -84,3 +84,48 @@ export function countActiveFilters(f: VehicleFilters): number {
   if (f.availability !== "all") n++;
   return n;
 }
+
+/* ------------------------------------------------------------------ URL sync */
+
+const toInt = (v: string | null) => {
+  if (!v) return null;
+  const n = Number.parseInt(v, 10);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+};
+
+/** Reads filters from the query string. Unknown values fall back to defaults. */
+export function parseFilters(
+  params: { get(name: string): string | null },
+  isCategory: (v: string | null) => v is VehicleCategory,
+): VehicleFilters {
+  const category = params.get("category");
+  const transmission = params.get("transmission");
+  const availability = params.get("availability");
+  const sort = params.get("sort");
+  return {
+    query: params.get("q") ?? "",
+    category: isCategory(category) ? category : "all",
+    priceMin: toInt(params.get("priceMin")),
+    priceMax: toInt(params.get("priceMax")),
+    yearMin: toInt(params.get("yearMin")),
+    yearMax: toInt(params.get("yearMax")),
+    transmission: transmission === "manual" || transmission === "automatic" ? transmission : "all",
+    availability: availability === "available" || availability === "sold" ? availability : "all",
+    sort: sortKeys.includes(sort as SortKey) ? (sort as SortKey) : "newest",
+  };
+}
+
+/** Serialises filters to a query string, leaving out defaults. */
+export function filtersToQuery(f: VehicleFilters): string {
+  const p = new URLSearchParams();
+  if (f.query.trim()) p.set("q", f.query);
+  if (f.category !== "all") p.set("category", f.category);
+  if (f.priceMin !== null) p.set("priceMin", String(f.priceMin));
+  if (f.priceMax !== null) p.set("priceMax", String(f.priceMax));
+  if (f.yearMin !== null) p.set("yearMin", String(f.yearMin));
+  if (f.yearMax !== null) p.set("yearMax", String(f.yearMax));
+  if (f.transmission !== "all") p.set("transmission", f.transmission);
+  if (f.availability !== "all") p.set("availability", f.availability);
+  if (f.sort !== "newest") p.set("sort", f.sort);
+  return p.toString();
+}

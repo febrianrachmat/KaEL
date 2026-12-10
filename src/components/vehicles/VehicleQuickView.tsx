@@ -156,11 +156,11 @@ function Dialog({ vehicle, onClose }: { vehicle: Vehicle; onClose: () => void })
           <p className="mt-6 text-sm leading-relaxed text-ivory/65">{text.description}</p>
 
           <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
-            <ButtonLink href={text.whatsappUrl} variant="gold" className="flex-1">
+            <ButtonLink href={text.whatsappUrl} variant="gold" className="flex-1 px-4">
               <WhatsAppIcon className="size-4" />
               {vehicle.status === "sold" ? t.detail.askSimilar : t.vehicle.inquire}
             </ButtonLink>
-            <ButtonLink href={`/cars/${vehicle.slug}`} variant="outline" className="flex-1" onClick={onClose}>
+            <ButtonLink href={`/cars/${vehicle.slug}`} variant="outline" className="flex-1 px-4" onClick={onClose}>
               {t.vehicle.viewFullDetails}
               <ArrowUpRight className="size-4" strokeWidth={1.5} />
             </ButtonLink>
