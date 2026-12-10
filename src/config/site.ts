@@ -61,6 +61,19 @@ export const siteConfig = {
      * While `null`, the site renders the built-in procedural AE86 (see README).
      */
     ae86Model: null as string | null,
+    /**
+     * How to fit a replacement GLB into the scene. The procedural model is 4.2 m long,
+     * faces +X and sits on y = 0. Tweak these until the GLB matches.
+     * Wheel objects are found by name (`wheelPattern`) and spun around `wheelAxis`.
+     * Front wheels are the ones with a positive X position after `rotationY` is applied.
+     */
+    ae86ModelOptions: {
+      scale: 1,
+      rotationY: 0,
+      positionY: 0,
+      wheelPattern: "wheel",
+      wheelAxis: "z" as "x" | "y" | "z",
+    },
     /** Static image shown while 3D loads or when WebGL is unavailable. */
     ae86Fallback: "/images/ae86-silhouette.svg",
   },

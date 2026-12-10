@@ -1,3 +1,10 @@
+import { HeroSection } from "@/components/hero/HeroSection";
+
 export default function Home() {
-  return <section className="min-h-dvh" />;
+  return (
+    <>
+      <HeroSection />
+      <section id="film" className="min-h-dvh" />
+    </>
+  );
 }
