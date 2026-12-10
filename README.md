@@ -1,36 +1,212 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KaEL Motors
 
-## Getting Started
+**Every Car Has a Story.** A premium, frontend-only showroom website for a
+multi-segment used car dealer, built around an interactive 3D Toyota AE86.
 
-First, run the development server:
+There is no backend, database, login or checkout. Every inquiry goes to WhatsApp.
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Motion | Motion (Framer Motion), GSAP + ScrollTrigger |
+| 3D | Three.js, React Three Fiber, drei |
+| Icons | Lucide |
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint (includes React Compiler rules) |
+| `npm run typecheck` | Generates route types, then runs `tsc --noEmit` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Deploying to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Import the repository in Vercel and keep the defaults (framework: Next.js).
+Set one environment variable so metadata and the sitemap use the real domain:
 
-## Learn More
+```
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Content |
+|---|---|
+| `/` | Cinematic intro (once per session), 3D AE86 hero, video teaser, featured cars, categories, brand story, WhatsApp CTA |
+| `/collection` | Search, category, price, year, transmission and availability filters, sorting, quick view. Filters live in the URL, e.g. `/collection?category=classic` |
+| `/cars/[slug]` | Gallery, specifications, condition, features, related cars, WhatsApp inquiry |
+| `/about` | Brand introduction, philosophy and approach |
+| `/contact` | WhatsApp, phone, Instagram, location and hours |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The site is bilingual (English / Bahasa Indonesia). The toggle sits in the
+navigation and the choice is remembered. Headlines and the tagline stay in English.
 
-## Deploy on Vercel
+## Content customisation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Contact details: `src/config/site.ts`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Everything contact-related is in one place:
+
+| Field | Current value |
+|---|---|
+| `contact.whatsappNumber` | `6281234544385` (digits only, used for every WhatsApp link) |
+| `contact.phone` | `+6281234544385` (same line as WhatsApp) |
+| `contact.instagramUrl` | `https://www.instagram.com/hanimahendraputra/` |
+| `contact.address` | `null` → shows "Showroom address coming soon" |
+| `contact.mapsUrl` | `null` |
+| `contact.businessHours` | `null` → shows "Business hours to be announced" |
+
+Example once the showroom is ready:
+
+```ts
+address: "Jl. Example No. 1, Jakarta",
+mapsUrl: "https://maps.google.com/?q=...",
+businessHours: { en: "Mon–Sat · 09.00–17.00", id: "Sen–Sab · 09.00–17.00" },
+```
+
+### Vehicles: `src/data/vehicles.ts`
+
+All inventory is a typed array. **The 15 cars included are demo listings**
+(`demo: true`), labelled as such on the site. They are not real stock.
+
+To add a car, copy an entry and edit it:
+
+```ts
+{
+  id: "v016",
+  slug: "toyota-corolla-altis-2019",      // URL: /cars/toyota-corolla-altis-2019
+  brand: "Toyota",
+  model: "Corolla Altis",
+  variant: "1.8 V",                        // optional
+  year: 2019,
+  price: 255_000_000,                      // Rupiah. null = "Price on request"
+  mileage: 58_000,                         // km
+  transmission: "automatic",               // "automatic" | "manual"
+  fuel: "petrol",                          // "petrol" | "diesel" | "hybrid" | "electric"
+  category: "sedan",                       // daily | city | suv-mpv | sedan | sports | classic | luxury | collectible
+  exteriorColor: { en: "Silver", id: "Silver" },
+  condition: { en: "…", id: "…" },
+  description: { en: "…", id: "…" },
+  features: [{ en: "Cruise control", id: "Cruise control" }],
+  images: ["/images/vehicles/corolla-1.jpg", "/images/vehicles/corolla-2.jpg"],
+  status: "available",                     // or "sold"
+  featured: true,                          // shows on the homepage (first 6)
+  listedAt: "2026-12-10",                  // used by "Newest arrivals"
+}
+```
+
+- Remove a car by deleting its entry. Mark it sold with `status: "sold"`.
+- Remove `demo: true` from real listings. When no demo cars remain, also
+  update `footer.demoNote` in `src/i18n/dictionary.ts`.
+
+### Copy and translations: `src/i18n/dictionary.ts`
+
+Every visible sentence is here, in `en` and `id`. Headlines are shared by both languages.
+
+## Replacing placeholder assets
+
+### Vehicle photos
+
+The current images are SVG illustrations generated by
+`scripts/generate-placeholders.mjs`. For real photos:
+
+1. Export JPG or WebP, landscape 16:10, about 2000 px wide.
+2. Put them in `public/images/vehicles/`.
+3. List them in the car's `images` array (first one is the cover).
+
+Real photos are optimised automatically by `next/image` (responsive sizes, AVIF/WebP).
+
+Other illustrations: `public/images/categories/*.svg` (category tiles),
+`about-*.svg` (about page and brand story), `teaser-poster.svg` (video poster),
+`ae86-silhouette.svg` (shown while the 3D model loads or when WebGL is off).
+Replace them with photos of the same name, or update the paths in
+`src/data/categories.ts`, `src/config/site.ts` and the section components.
+
+### Teaser video
+
+1. Add an MP4 to `public/videos/` (H.264, 1080p, 8–20 s, no audio, under 8 MB).
+2. Set `media.teaserVideo` in `src/config/site.ts`, e.g. `"/videos/kael-teaser.mp4"`.
+3. Optional: a 720p file for phones in `media.teaserVideoMobile`.
+
+The video is muted, inline, looping and only plays while visible. Visitors with
+reduced motion or data saver see the poster instead.
+
+### 3D model (Toyota AE86)
+
+The AE86 is currently a **procedural model** built in code
+(`src/components/three/AE86Model.tsx`): white body with black lower panels
+and hood (Panda livery), working pop-up headlights and four separately
+rotating wheels. It is an honest, stylised placeholder, not a scan of a real car.
+
+To swap in a licensed GLB:
+
+1. Get a model you are allowed to publish (purchased, commissioned, or CC-BY
+   with attribution). Ideally the wheels are separate objects whose origin
+   is the wheel centre, with names containing "wheel".
+2. Save it as `public/models/ae86.glb`.
+3. In `src/config/site.ts`:
+
+   ```ts
+   ae86Model: "/models/ae86.glb",
+   ae86ModelOptions: {
+     scale: 1,          // the scene expects a ~4.2 m long car
+     rotationY: 0,      // rotate so the nose points to +X
+     positionY: 0,      // tyres should touch y = 0
+     wheelPattern: "wheel",
+     wheelAxis: "z",    // axis the wheels spin around in their own space
+   },
+   ```
+
+Wheels with a positive X position are treated as front wheels. If the model
+has no separate wheels, scroll-based wheel rotation simply does nothing.
+Pop-up headlight animation only exists on the procedural model.
+
+## How the experience works
+
+- **Intro.** Runs once per browser session (`sessionStorage`). Desktop gets the
+  3D sequence, phones and devices without WebGL get a lighter CSS version.
+  It can be skipped by button or Escape, is disabled for reduced motion, and
+  is skipped automatically if the page is slow to load.
+- **3D hero.** Loaded with a dynamic import after the page is interactive, so
+  three.js is not in the initial bundle. A static silhouette shows while it
+  loads. Rendering pauses when the hero is off-screen. Drag (mouse or touch)
+  rotates the car; vertical swipes still scroll the page; arrow keys rotate it
+  when focused.
+- **Accessibility.** Semantic landmarks, skip link, visible focus, labelled
+  controls, focus-trapped dialogs, `prefers-reduced-motion` support.
+
+## Project structure
+
+```
+src/
+  app/                 routes (home, collection, cars/[slug], about, contact), sitemap, robots
+  components/
+    layout/            Navbar, MobileMenu, Footer, LanguageToggle, FloatingWhatsApp
+    intro/             CinematicIntro
+    hero/              HeroSection
+    three/             AE86Scene, AE86Model, AE86GLB, CarControls, IntroDirector, interaction
+    sections/          VideoShowcase, FeaturedCollection, CategorySection, BrandStory, ContactCTA
+    vehicles/          VehicleCard, VehicleGrid, VehicleFilters, VehicleQuickView, VehicleGallery,
+                       VehicleSpecifications, VehicleDetail, CollectionView
+    pages/             AboutView, ContactView
+    ui/                Button, Container, SectionHeading, PageHeader, Select, Reveal, icons
+  config/site.ts       contact details and media paths
+  data/                vehicles.ts, categories.ts
+  i18n/                dictionary (EN/ID) and language store
+  lib/                 whatsapp, formatCurrency, filters, hooks, scroll lock, intro state
+  types/vehicle.ts
+public/
+  images/  videos/  models/
+scripts/generate-placeholders.mjs
+```
