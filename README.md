@@ -51,11 +51,13 @@ in WhatsApp to see the preview. WhatsApp caches previews per URL for a while.
 
 | Route | Content |
 |---|---|
-| `/` | Cinematic intro (once per session), AE86 photo hero, video teaser, featured cars, categories, brand story, WhatsApp CTA |
+| `/` | Cinematic intro (once per session), AE86 photo hero, video teaser, featured cars, categories, brand story, trade-in invitation, WhatsApp CTA |
 | `/collection` | Search, category, price, year, transmission and availability filters, sorting, quick view. Filters live in the URL, e.g. `/collection?category=classic` |
-| `/cars/[slug]` | Gallery, specifications, condition, features, related cars, WhatsApp inquiry |
+| `/cars/[slug]` | Gallery, specifications, condition, features, related cars, WhatsApp inquiry, add to compare, trade-in shortcut |
 | `/about` | Brand introduction, philosophy and approach |
 | `/contact` | WhatsApp, phone, Instagram, location and hours |
+| `/compare` | 2–3 selected cars side by side (not indexed by search engines) |
+| `/trade-in` | Trade-in steps and a form that prepares a WhatsApp message. `?car=<slug>` preselects the car of interest |
 | `/credits` | Photographer, licence and source of every photo |
 
 The site is bilingual (English / Bahasa Indonesia). The toggle sits in the
@@ -200,6 +202,15 @@ To use your own photo:
   offer (price in IDR, availability). Demo listings are left out on purpose so
   they never appear in Google as cars for sale: set `demo: false` (or remove
   it) when a listing is real stock. Code: `src/lib/structuredData.ts`.
+- **Compare.** Every car card and detail page has a Compare button. Up to 3
+  cars are kept in `localStorage` on the visitor's device
+  (`src/lib/compareStore.ts`); a bar at the bottom of the screen shows the
+  selection. `/compare` lines them up and marks the lowest price, lowest
+  mileage and newest year, with one WhatsApp message listing every car.
+- **Trade-in.** No data is collected or stored. The form on `/trade-in`
+  (`src/components/trade-in`) checks the brand/model and year, then opens
+  WhatsApp with the details written out; the visitor sends the photos in that
+  chat. Wording lives under `tradeIn` and `whatsapp.tradeIn` in the dictionary.
 - **Accessibility.** Semantic landmarks, skip link, visible focus, labelled
   controls, focus-trapped dialogs, `prefers-reduced-motion` support.
 

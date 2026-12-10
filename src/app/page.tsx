@@ -4,6 +4,7 @@ import { VideoShowcase } from "@/components/sections/VideoShowcase";
 import { FeaturedCollection } from "@/components/sections/FeaturedCollection";
 import { CategorySection } from "@/components/sections/CategorySection";
 import { BrandStory } from "@/components/sections/BrandStory";
+import { TradeInBand } from "@/components/trade-in/TradeInBand";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <FeaturedCollection />
       <CategorySection />
       <BrandStory />
+      <TradeInBand />
       <ContactCTA />
     </>
   );

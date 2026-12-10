@@ -5,7 +5,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { HtmlLang } from "@/components/layout/HtmlLang";
+import { Suspense } from "react";
 import { Providers } from "@/components/providers/Providers";
+import { CompareTray } from "@/components/compare/CompareTray";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { dealerJsonLd } from "@/lib/structuredData";
 import "./globals.css";
@@ -81,6 +83,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <Footer />
           <FloatingWhatsApp />
+          <Suspense fallback={null}>
+            <CompareTray />
+          </Suspense>
         </Providers>
         <JsonLd data={dealerJsonLd()} />
       </body>

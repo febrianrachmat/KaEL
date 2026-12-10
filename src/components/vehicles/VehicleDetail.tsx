@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Repeat } from "lucide-react";
 import { getRelatedVehicles } from "@/data/vehicles";
 import { useDictionary } from "@/i18n/locale-store";
 import type { Vehicle } from "@/types/vehicle";
@@ -10,6 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/components/ui/cn";
+import { CompareToggle } from "@/components/compare/CompareToggle";
 import { StatusBadge } from "./StatusBadge";
 import { VehicleGallery } from "./VehicleGallery";
 import { VehicleGrid } from "./VehicleGrid";
@@ -109,10 +110,27 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
                   <WhatsAppIcon className="size-5" />
                   {sold ? t.detail.askSimilar : t.vehicle.inquire}
                 </ButtonLink>
-                <ButtonLink href="/collection" variant="outline" size="lg">
-                  {t.cta.secondary}
-                </ButtonLink>
+                <CompareToggle vehicle={vehicle} variant="button" />
               </div>
+
+              {!sold && (
+                <Link
+                  href={`/trade-in?car=${vehicle.slug}`}
+                  className="group/ti mt-8 flex items-start gap-4 border border-line p-5 transition-colors duration-500 hover:border-gold/60"
+                >
+                  <Repeat aria-hidden className="mt-0.5 size-5 shrink-0 text-gold" strokeWidth={1.4} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-ivory">{t.tradeIn.detailTitle}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-ivory/55">
+                      {t.tradeIn.detailBody(vehicle.model)}
+                    </span>
+                    <span className="mt-3 inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold">
+                      {t.tradeIn.cta}
+                      <ArrowRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover/ti:translate-x-1" strokeWidth={1.6} />
+                    </span>
+                  </span>
+                </Link>
+              )}
               <p className="mt-6 text-xs leading-relaxed text-ivory/35">{t.detail.disclaimer}</p>
             </div>
           </aside>

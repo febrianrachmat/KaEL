@@ -167,3 +167,16 @@ html[data-intro="seen"] [data-intro-overlay] {
 @media (prefers-reduced-motion: reduce) {
   .hero-sheen { animation: none; display: none; }
 }
+
+/* Room for the compare bar at the bottom of the screen. */
+html[data-compare-tray] body {
+  padding-bottom: 4.5rem;
+}
+html[data-compare-tray] .fab-whatsapp {
+  bottom: 5.5rem;
+}
+@media (min-width: 640px) {
+  html[data-compare-tray] .fab-whatsapp {
+    bottom: 7rem;
+  }
+}

@@ -5,6 +5,7 @@ import { ArrowUpRight, Eye } from "lucide-react";
 import { useDictionary } from "@/i18n/locale-store";
 import type { Vehicle } from "@/types/vehicle";
 import { cn } from "@/components/ui/cn";
+import { CompareToggle } from "@/components/compare/CompareToggle";
 import { VehicleImage } from "./VehicleImage";
 import { StatusBadge } from "./StatusBadge";
 import { useVehicleText } from "./useVehicleText";
@@ -55,6 +56,7 @@ export function VehicleCard({ vehicle, onQuickView, priority, headingLevel: H = 
           className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-700 ease-luxe group-hover/card:scale-x-100"
         />
       </Link>
+      <CompareToggle vehicle={vehicle} className="absolute right-4 top-4 z-10" />
 
       <div className="flex flex-1 flex-col pt-6">
         <div className="flex items-start justify-between gap-4">

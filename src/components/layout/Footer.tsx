@@ -43,6 +43,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/trade-in" className="text-sm text-ivory/65 transition-colors hover:text-gold">
+                {t.footer.tradeIn}
+              </Link>
+            </li>
+            <li>
+              <Link href="/compare" className="text-sm text-ivory/65 transition-colors hover:text-gold">
+                {t.footer.compare}
+              </Link>
+            </li>
           </ul>
         </nav>
 
