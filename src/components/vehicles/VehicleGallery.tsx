@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useDictionary } from "@/i18n/locale-store";
 import { cn } from "@/components/ui/cn";
+import { getPhotoCredit } from "@/data/photoCredits";
 import { VehicleImage } from "./VehicleImage";
 
 type Props = { images: string[]; alt: string; demo?: boolean };
@@ -15,6 +16,7 @@ export function VehicleGallery({ images, alt, demo }: Props) {
   const [index, setIndex] = useState(0);
   const count = images.length;
   const go = (i: number) => setIndex((i + count) % count);
+  const credit = getPhotoCredit(images[index]);
 
   return (
     <div
@@ -81,6 +83,20 @@ export function VehicleGallery({ images, alt, demo }: Props) {
           </>
         )}
       </div>
+
+      {credit && (
+        <p className="mt-2 text-right text-[0.68rem] leading-relaxed text-ivory/40">
+          {t.detail.photo}:{" "}
+          <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-gold hover:underline">
+            {credit.author}
+          </a>
+          {" · "}
+          <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline-offset-2 hover:text-gold hover:underline">
+            {credit.license}
+          </a>
+          {" · Wikimedia Commons"}
+        </p>
+      )}
 
       {count > 1 && (
         <ul className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5">

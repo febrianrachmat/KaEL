@@ -1,11 +1,11 @@
 /**
- * Generates the editorial SVG placeholder illustrations used by the demo inventory.
+ * Generates the editorial SVG illustrations still used on the site:
+ * the About page artwork (about-showroom.svg, about-detail.svg) and the
+ * video poster (teaser-poster.svg).
  *
  *   node scripts/generate-placeholders.mjs
  *
- * These are illustrations, not photos. Replace them with real photography by
- * dropping files into /public/images/vehicles and updating `images` in
- * src/data/vehicles.ts. See README.md → "Replacing placeholder assets".
+ * Vehicle and category images are real photos (see src/data/photoCredits.ts).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -182,21 +182,6 @@ function svg(content) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${content}</svg>\n`;
 }
 
-/** Studio side profile. */
-function profile(type, color, id, caption) {
-  const s = 1.5;
-  const tx = (1600 - LEN * s) / 2;
-  const ty = 760 - 300 * s;
-  return svg(`${sceneDefs(id, "#e8dcc2")}
-  <rect width="1600" height="1000" fill="url(#bg-${id})"/>
-  <rect y="760" width="1600" height="240" fill="url(#floor-${id})"/>
-  <ellipse cx="800" cy="420" rx="900" ry="560" fill="url(#spot-${id})"/>
-  <line x1="0" y1="760" x2="1600" y2="760" stroke="#e8e5df" stroke-opacity="0.08"/>
-  <ellipse cx="800" cy="768" rx="620" ry="36" fill="url(#shadow-${id})"/>
-  <g transform="translate(${f(tx)} ${f(ty)}) scale(${s})">${car(type, color, id)}</g>
-  ${label(caption)}`);
-}
-
 /** Night scene, mirrored, lights on, light streaks. */
 function night(type, color, id, caption) {
   const s = 1.4;
@@ -233,49 +218,6 @@ function detail(type, color, id, caption) {
 function write(path, content) {
   mkdirSync(dirname(out(path)), { recursive: true });
   writeFileSync(out(path), content);
-}
-
-/* ------------------------------------------------------- demo vehicle list
- * Keep slugs in sync with src/data/vehicles.ts.
- */
-const VEHICLES = [
-  ["toyota-calya-1-2-g-2021", "mpv", "#9ea3a8"],
-  ["suzuki-ertiga-gx-2020", "mpv", "#5d6b78"],
-  ["honda-brio-rs-2022", "hatch", "#a3242b"],
-  ["toyota-yaris-s-gr-sport-2021", "hatch", "#e4e2dc"],
-  ["toyota-fortuner-vrz-2020", "suv", "#1c1d1f"],
-  ["toyota-innova-zenix-hybrid-2023", "mpv", "#6f7275"],
-  ["toyota-camry-2-5-v-2022", "sedan", "#202326"],
-  ["honda-civic-rs-2022", "sedan", "#2d4a6b"],
-  ["mazda-mx-5-rf-2019", "roadster", "#8f1d24"],
-  ["toyota-gr86-2023", "coupe", "#e8e6e1"],
-  ["mercedes-benz-230e-w123-1983", "classic", "#d9cfb8"],
-  ["toyota-sprinter-trueno-ae86-1985", "ae86", "#ecebe6"],
-  ["honda-s2000-ap1-2001", "roadster", "#c9c7c2"],
-  ["mercedes-benz-s450-l-2021", "luxury", "#0f1012"],
-  ["bmw-530i-m-sport-2021", "luxury", "#3a4552"],
-];
-
-for (const [slug, type, color] of VEHICLES) {
-  const caption = "KaEL MOTORS · ILLUSTRATION";
-  write(`vehicles/${slug}-1.svg`, profile(type, color, `${slug}-a`, caption));
-  write(`vehicles/${slug}-2.svg`, night(type, color, `${slug}-b`, caption));
-  write(`vehicles/${slug}-3.svg`, detail(type, color, `${slug}-c`, caption));
-}
-
-/* ----------------------------------------------------------- categories */
-const CATEGORIES = [
-  ["daily", "mpv", "#8d9196"],
-  ["city", "hatch", "#9b2a2f"],
-  ["suv-mpv", "suv", "#2a2c2f"],
-  ["sedan", "sedan", "#33383e"],
-  ["sports", "coupe", "#e6e4df"],
-  ["classic", "classic", "#d6ccb4"],
-  ["luxury", "luxury", "#111214"],
-  ["collectible", "ae86", "#ecebe6"],
-];
-for (const [cat, type, color] of CATEGORIES) {
-  write(`categories/${cat}.svg`, profile(type, color, `cat-${cat}`, ""));
 }
 
 /* --------------------------------------------------------------- brand art */
@@ -318,4 +260,4 @@ write(
   <circle cx="1010" cy="480" r="26" fill="#fffdf6"/>`),
 );
 
-console.log(`Generated ${VEHICLES.length * 3 + CATEGORIES.length + 3} placeholder illustrations.`);
+console.log("Generated 3 placeholder illustrations.");

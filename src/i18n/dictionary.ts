@@ -43,6 +43,16 @@ const en = {
     mascot: "Toyota AE86 Trueno · our signature",
     carAlt: "A white and black Toyota AE86 Sprinter Trueno, the KaEL Motors signature car.",
   },
+  credits: {
+    eyebrow: "Sources",
+    title: "PHOTO CREDITS",
+    support:
+      "The photos on this website are illustrative and come from Wikimedia Commons under free licences. They were cropped and resized for the site. Thank you to the photographers below.",
+    photo: "Photo",
+    author: "Author",
+    license: "Licence",
+    source: "Source",
+  },
   video: {
     eyebrow: "The KaEL Film",
     caption: "Headlights, chrome, and the open road.",
@@ -97,7 +107,8 @@ const en = {
     hoursPlaceholder: "Business hours to be announced",
     rights: "All rights reserved.",
     demoNote:
-      "Vehicles currently shown are demo listings for presentation purposes.",
+      "Vehicles currently shown are demo listings for presentation purposes. Photos are illustrative, from Wikimedia Commons.",
+    credits: "Photo credits",
   },
   vehicle: {
     year: "Year",
@@ -185,6 +196,7 @@ const en = {
     features: "Features & Equipment",
     related: "You may also like",
     gallery: "Gallery",
+    photo: "Photo",
     showImage: (n: number) => `Show image ${n}`,
     previous: "Previous image",
     next: "Next image",
@@ -269,6 +281,16 @@ const id: Dictionary = {
     mascot: "Toyota AE86 Trueno · ikon kami",
     carAlt: "Toyota AE86 Sprinter Trueno putih-hitam, mobil ikonik KaEL Motors.",
   },
+  credits: {
+    eyebrow: "Sumber",
+    title: "PHOTO CREDITS",
+    support:
+      "Foto di website ini bersifat ilustrasi dan berasal dari Wikimedia Commons dengan lisensi bebas. Foto telah dipotong dan diubah ukurannya untuk website ini. Terima kasih kepada para fotografer berikut.",
+    photo: "Foto",
+    author: "Fotografer",
+    license: "Lisensi",
+    source: "Sumber",
+  },
   video: {
     eyebrow: "Film KaEL",
     caption: "Lampu depan, krom, dan jalan terbuka.",
@@ -323,7 +345,8 @@ const id: Dictionary = {
     hoursPlaceholder: "Jam operasional akan diumumkan",
     rights: "Hak cipta dilindungi.",
     demoNote:
-      "Kendaraan yang ditampilkan saat ini adalah contoh (demo) untuk keperluan presentasi.",
+      "Kendaraan yang ditampilkan saat ini adalah contoh (demo) untuk keperluan presentasi. Foto bersifat ilustrasi, dari Wikimedia Commons.",
+    credits: "Kredit foto",
   },
   vehicle: {
     year: "Tahun",
@@ -412,6 +435,7 @@ const id: Dictionary = {
     features: "Fitur & Perlengkapan",
     related: "Mungkin Anda juga suka",
     gallery: "Galeri",
+    photo: "Foto",
     showImage: (n: number) => `Tampilkan gambar ${n}`,
     previous: "Gambar sebelumnya",
     next: "Gambar berikutnya",

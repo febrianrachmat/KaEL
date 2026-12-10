@@ -48,9 +48,8 @@ export function CategorySection() {
                         src={c.image}
                         alt=""
                         fill
-                        unoptimized
                         sizes="(min-width: 1024px) 25vw, 50vw"
-                        className="object-cover opacity-80 transition-[transform,opacity] duration-[1.2s] ease-luxe group-hover/cat:scale-[1.07] group-hover/cat:opacity-100"
+                        className="object-cover opacity-70 grayscale-[35%] transition-[transform,opacity] duration-[1.2s] ease-luxe group-hover/cat:scale-[1.07] group-hover/cat:opacity-100 group-hover/cat:grayscale-0"
                       />
                     </div>
                     <h3 className="font-display text-[1.7rem] leading-tight text-ivory transition-colors duration-500 group-hover/cat:text-gold-soft">

@@ -116,7 +116,12 @@ export function Footer() {
         <p>
           © {year} {siteConfig.name}. {t.footer.rights}
         </p>
-        <p>{t.footer.demoNote}</p>
+        <p className="max-w-xl md:text-right">
+          {t.footer.demoNote}{" "}
+          <Link href="/credits" className="text-ivory/60 underline-offset-2 hover:text-gold hover:underline">
+            {t.footer.credits}
+          </Link>
+        </p>
       </Container>
     </footer>
   );
