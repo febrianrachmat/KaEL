@@ -100,14 +100,16 @@ export function HeroSection() {
       />
 
       {/* Giant headline sits behind the car */}
-      <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--nav-height)+3vh)] z-0 px-5 text-center sm:top-[16vh]">
+      <div
+        data-hero-title
+        className="pointer-events-none absolute inset-x-0 top-[calc(var(--nav-height)+3vh)] z-0 px-5 text-center sm:top-[16vh]"
+      >
         <motion.p {...appear(0.1)} className="eyebrow mb-5 justify-center sm:mb-7">
           {t.hero.eyebrow}
         </motion.p>
         <motion.h1
           {...appear(0.2)}
           id="hero-title"
-          data-hero-title
           className="headline mx-auto max-w-[12ch] text-[clamp(3rem,13vw,4.5rem)] text-ivory sm:max-w-none sm:text-[clamp(3rem,6.4vw,8.25rem)] sm:whitespace-nowrap"
         >
           {t.headlines.hero}

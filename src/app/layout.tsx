@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { HtmlLang } from "@/components/layout/HtmlLang";
+import { Providers } from "@/components/providers/Providers";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -69,11 +70,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <HtmlLang />
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
+        <Providers>
+          <HtmlLang />
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+          <FloatingWhatsApp />
+        </Providers>
       </body>
     </html>
   );
