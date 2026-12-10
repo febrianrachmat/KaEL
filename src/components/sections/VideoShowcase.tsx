@@ -10,6 +10,7 @@ import { siteConfig } from "@/config/site";
 import { useDictionary } from "@/i18n/locale-store";
 import { useIsClient, useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks";
 import { cn } from "@/components/ui/cn";
+import { brandify } from "@/components/ui/brandify";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -128,7 +129,7 @@ export function VideoShowcase() {
 
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center">
           <p data-film-line className="eyebrow mb-8">
-            {t.video.eyebrow}
+            {brandify(t.video.eyebrow)}
           </p>
           <h2 id="film-title" className="headline text-[clamp(2.3rem,5vw,5.4rem)] text-ivory">
             <span data-film-line className="block">

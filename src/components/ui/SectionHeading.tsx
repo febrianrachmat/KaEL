@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "./cn";
+import { brandify } from "./brandify";
 
 type Props = {
   eyebrow?: string;
@@ -33,7 +34,7 @@ export function SectionHeading({
       {eyebrow && (
         <p className="eyebrow flex items-center gap-4">
           <span aria-hidden className="h-px w-8 bg-gold/70" />
-          {eyebrow}
+          {brandify(eyebrow)}
         </p>
       )}
       <Tag
@@ -43,7 +44,7 @@ export function SectionHeading({
           titleClassName,
         )}
       >
-        {title}
+        {brandify(title)}
       </Tag>
       {support && (
         <p

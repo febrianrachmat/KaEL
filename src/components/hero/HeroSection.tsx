@@ -14,6 +14,7 @@ import { hasWebGL, useIsClient, useIsLowPowerDevice, usePrefersReducedMotion } f
 import { useIntroDone } from "@/lib/introStore";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
+import { brandify } from "@/components/ui/brandify";
 import { createInteractionState, useCarInteraction } from "@/components/three/interaction";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -105,7 +106,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-x-0 top-[calc(var(--nav-height)+3vh)] z-0 px-5 text-center sm:top-[16vh]"
       >
         <motion.p {...appear(0.1)} className="eyebrow mb-5 justify-center sm:mb-7">
-          {t.hero.eyebrow}
+          {brandify(t.hero.eyebrow)}
         </motion.p>
         <motion.h1
           {...appear(0.2)}

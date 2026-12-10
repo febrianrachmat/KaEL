@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "./Container";
+import { brandify } from "./brandify";
 
 /** Editorial header used by inner pages. */
 export function PageHeader({
@@ -22,9 +23,9 @@ export function PageHeader({
       <Container>
         <p className="eyebrow flex items-center gap-4">
           <span aria-hidden className="h-px w-8 bg-gold/70" />
-          {eyebrow}
+          {brandify(eyebrow)}
         </p>
-        <h1 className="headline mt-6 text-[2.9rem] text-ivory sm:text-7xl lg:text-[6.5rem]">{title}</h1>
+        <h1 className="headline mt-6 text-[2.9rem] text-ivory sm:text-7xl lg:text-[6.5rem]">{brandify(title)}</h1>
         {support && (
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/60 sm:text-lg">{support}</p>
         )}
