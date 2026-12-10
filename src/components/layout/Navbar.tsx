@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Menu } from "lucide-react";
 import { navLinks } from "@/config/site";
 import { useDictionary } from "@/i18n/locale-store";
@@ -15,14 +15,46 @@ import { cn } from "@/components/ui/cn";
 import { LanguageToggle } from "./LanguageToggle";
 import { MobileMenu } from "./MobileMenu";
 
+export function isActivePath(pathname: string | null, href: string) {
+  if (!pathname) return false;
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
+function DesktopLinks({ pathname }: { pathname: string | null }) {
+  const t = useDictionary();
+  return (
+    <ul className="flex items-center gap-10">
+      {navLinks.map((link) => {
+        const active = isActivePath(pathname, link.href);
+        return (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "relative py-2 text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-colors duration-300",
+                "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 after:ease-luxe hover:after:scale-x-100",
+                active ? "text-ivory after:scale-x-100" : "text-ivory/60 hover:text-ivory",
+              )}
+            >
+              {t.nav[link.key]}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Reads the URL, so it sits in its own Suspense boundary (prerender friendly). */
+function ActiveDesktopLinks() {
+  return <DesktopLinks pathname={usePathname()} />;
+}
+
 export function Navbar() {
   const t = useDictionary();
-  const pathname = usePathname();
   const scrolled = useScrolledPast(24);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <header
@@ -39,25 +71,9 @@ export function Navbar() {
         </Link>
 
         <nav aria-label={t.nav.primary} className="hidden md:block">
-          <ul className="flex items-center gap-10">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={cn(
-                    "relative py-2 text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-colors duration-300",
-                    "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 after:ease-luxe hover:after:scale-x-100",
-                    isActive(link.href)
-                      ? "text-ivory after:scale-x-100"
-                      : "text-ivory/60 hover:text-ivory",
-                  )}
-                >
-                  {t.nav[link.key]}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Suspense fallback={<DesktopLinks pathname={null} />}>
+            <ActiveDesktopLinks />
+          </Suspense>
         </nav>
 
         <div className="flex items-center gap-5">
@@ -84,11 +100,7 @@ export function Navbar() {
         </div>
       </Container>
 
-      <MobileMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        isActive={isActive}
-      />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </header>
   );
 }

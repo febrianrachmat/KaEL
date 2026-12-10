@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { navLinks, siteConfig } from "@/config/site";
 import { useDictionary } from "@/i18n/locale-store";
 import { generalInquiryUrl } from "@/lib/whatsapp";
@@ -16,10 +17,9 @@ import { LanguageToggle } from "./LanguageToggle";
 type Props = {
   open: boolean;
   onClose: () => void;
-  isActive: (href: string) => boolean;
 };
 
-export function MobileMenu({ open, onClose, isActive }: Props) {
+export function MobileMenu({ open, onClose }: Props) {
   const t = useDictionary();
   const closeRef = useRef<HTMLButtonElement>(null);
   useScrollLock(open);
@@ -64,28 +64,7 @@ export function MobileMenu({ open, onClose, isActive }: Props) {
           </div>
 
           <nav className="flex flex-1 flex-col justify-center px-5 sm:px-8">
-            <ul className="flex flex-col gap-2">
-              {navLinks.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link
-                    href={link.href}
-                    onNavigate={onClose}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    className={cn(
-                      "headline block py-2 text-5xl",
-                      isActive(link.href) ? "text-gold" : "text-ivory",
-                    )}
-                  >
-                    {t.nav[link.key]}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
+            <MenuLinks onClose={onClose} />
           </nav>
 
           <div className="flex flex-col gap-6 border-t border-line px-5 py-8 sm:px-8">
@@ -103,5 +82,35 @@ export function MobileMenu({ open, onClose, isActive }: Props) {
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/** Only rendered while the menu is open, so reading the URL never blocks prerendering. */
+function MenuLinks({ onClose }: { onClose: () => void }) {
+  const t = useDictionary();
+  const pathname = usePathname();
+  return (
+    <ul className="flex flex-col gap-2">
+      {navLinks.map((link, i) => {
+        const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+        return (
+          <motion.li
+            key={link.href}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link
+              href={link.href}
+              onNavigate={onClose}
+              aria-current={active ? "page" : undefined}
+              className={cn("headline block py-2 text-5xl", active ? "text-gold" : "text-ivory")}
+            >
+              {t.nav[link.key]}
+            </Link>
+          </motion.li>
+        );
+      })}
+    </ul>
   );
 }
