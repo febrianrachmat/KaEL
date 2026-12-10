@@ -1,69 +1,60 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { MoveHorizontal } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useDictionary } from "@/i18n/locale-store";
-import { hasWebGL, useIsClient, useIsLowPowerDevice, usePrefersReducedMotion } from "@/lib/hooks";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import { useIntroDone } from "@/lib/introStore";
 import { ButtonLink } from "@/components/ui/Button";
-import { cn } from "@/components/ui/cn";
 import { brandify } from "@/components/ui/brandify";
-import { createInteractionState, useCarInteraction } from "@/components/three/interaction";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const AE86Scene = dynamic(() => import("@/components/three/AE86Scene"), {
-  ssr: false,
-  loading: () => null,
-});
-
 const EASE = [0.22, 1, 0.36, 1] as const;
+const car = siteConfig.media.heroCar;
 
 export function HeroSection() {
   const t = useDictionary();
-  const isClient = useIsClient();
   const reducedMotion = usePrefersReducedMotion();
-  const lowPower = useIsLowPowerDevice();
   const introDone = useIntroDone();
-
-  const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const interactionRef = useRef(createInteractionState());
-  const handlers = useCarInteraction(interactionRef, true);
-
-  const [ready, setReady] = useState(false);
-  const [inView, setInView] = useState(true);
-
-  const webgl = isClient && hasWebGL();
-  const mount3D = webgl && introDone === true;
   const revealed = introDone === true || introDone === null;
 
-  // Pause the render loop while the hero is off-screen.
-  useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      rootMargin: "120px",
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  const section = useRef<HTMLElement>(null);
 
-  // Cinematic scroll-out: the car settles back as the next section arrives.
+  // Gentle cursor parallax: the car drifts with the pointer, the headline against it.
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 });
+  const sy = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
+  const carX = useTransform(sx, (v) => v * 18);
+  const carY = useTransform(sy, (v) => v * 10);
+  const titleX = useTransform(sx, (v) => v * -10);
+
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reducedMotion || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set(((e.clientX - r.left) / r.width - 0.5) * 2);
+    py.set(((e.clientY - r.top) / r.height - 0.5) * 2);
+  };
+  const onPointerLeave = () => {
+    px.set(0);
+    py.set(0);
+  };
+
+  // Cinematic scroll-out: the car rolls forward and settles back as the next section arrives.
   useGSAP(
     () => {
       if (reducedMotion) return;
       gsap.to("[data-hero-stage]", {
-        yPercent: 14,
-        scale: 0.92,
-        opacity: 0.35,
+        xPercent: -9,
+        yPercent: 10,
+        scale: 0.93,
+        opacity: 0.3,
         ease: "none",
         scrollTrigger: { trigger: section.current, start: "top top", end: "bottom top", scrub: true },
       });
@@ -88,12 +79,14 @@ export function HeroSection() {
       ref={section}
       id="home"
       aria-labelledby="hero-title"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
       className="relative isolate flex h-[100svh] min-h-[640px] flex-col overflow-hidden bg-obsidian"
     >
       {/* Atmosphere */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_42%,#26292c_0%,#141618_45%,#090a0b_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,#2a2d30_0%,#141618_48%,#090a0b_100%)]"
       />
       <div
         aria-hidden
@@ -105,72 +98,68 @@ export function HeroSection() {
         data-hero-title
         className="pointer-events-none absolute inset-x-0 top-[calc(var(--nav-height)+3vh)] z-0 px-5 text-center sm:top-[16vh]"
       >
-        <motion.p {...appear(0.1)} className="eyebrow mb-5 justify-center sm:mb-7">
-          {brandify(t.hero.eyebrow)}
-        </motion.p>
-        <motion.h1
-          {...appear(0.2)}
-          id="hero-title"
-          className="headline mx-auto max-w-[12ch] text-[clamp(3rem,13vw,4.5rem)] text-ivory sm:max-w-none sm:text-[clamp(3rem,6.4vw,8.25rem)] sm:whitespace-nowrap"
-        >
-          {t.headlines.hero}
-        </motion.h1>
+        <motion.div style={{ x: titleX }}>
+          <motion.p {...appear(0.1)} className="eyebrow mb-5 justify-center sm:mb-7">
+            {brandify(t.hero.eyebrow)}
+          </motion.p>
+          <motion.h1
+            {...appear(0.2)}
+            id="hero-title"
+            className="headline mx-auto max-w-[12ch] text-[clamp(3rem,13vw,4.5rem)] text-ivory sm:max-w-none sm:text-[clamp(3rem,6.4vw,8.25rem)] sm:whitespace-nowrap"
+          >
+            {t.headlines.hero}
+          </motion.h1>
+        </motion.div>
       </div>
 
-      {/* 3D stage */}
+      {/* Car stage */}
       <div
-        ref={stage}
         data-hero-stage
-        className="absolute inset-x-0 bottom-[18%] top-[30%] z-10 sm:bottom-[12%] sm:top-[24%]"
+        className="pointer-events-none absolute inset-x-0 bottom-[32%] top-[37%] z-10 flex items-center justify-center px-3 sm:bottom-[24%] sm:top-[33%] sm:items-end sm:px-10 lg:bottom-[19%] lg:top-[29%] lg:pl-[18%] lg:pr-[4%]"
       >
-        <div
-          role="img"
-          aria-label={t.hero.canvasLabel}
-          tabIndex={mount3D ? 0 : -1}
-          className={cn(
-            "relative h-full w-full touch-pan-y select-none outline-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_12%,#000_78%,transparent_100%)]",
-            mount3D && "cursor-grab active:cursor-grabbing",
-          )}
-          {...(mount3D ? handlers : {})}
-        >
-          {/* Static fallback while loading, or when WebGL is unavailable */}
-          <div
-            aria-hidden
-            className={cn(
-              "absolute inset-[6%] transition-opacity duration-1000 ease-luxe",
-              ready ? "opacity-0" : "opacity-100",
-            )}
+        <motion.div style={{ x: carX, y: carY }} className="relative h-full w-full max-w-[1040px]">
+          <motion.div
+            initial={{ opacity: 0, x: "9%", filter: "brightness(0.2) blur(6px)" }}
+            animate={
+              revealed
+                ? { opacity: 1, x: "0%", filter: "brightness(1) blur(0px)" }
+                : { opacity: 0, x: "9%", filter: "brightness(0.2) blur(6px)" }
+            }
+            transition={{ duration: 1.8, delay: 0.25, ease: EASE }}
+            className="relative h-full w-full"
           >
+            {/* Floor shadow and showroom glow */}
+            <div
+              aria-hidden
+              className="absolute inset-x-[6%] bottom-[2%] h-[16%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.5)_45%,transparent_72%)] blur-md"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-x-[12%] bottom-[-6%] h-[22%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(184,154,104,0.16)_0%,transparent_70%)] blur-2xl"
+            />
+
             <Image
-              src={siteConfig.media.ae86Fallback}
-              alt=""
+              src={car.src}
+              alt={t.hero.carAlt}
               fill
               priority
-              unoptimized
-              sizes="100vw"
-              className="object-contain"
+              sizes="(min-width: 1280px) 1040px, 100vw"
+              className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
             />
-          </div>
 
-          {mount3D && (
-            <div
-              className={cn(
-                "absolute inset-0 transition-opacity duration-1000 ease-luxe",
-                ready ? "opacity-100" : "opacity-0",
-              )}
-            >
-              <Suspense fallback={null}>
-                <AE86Scene
-                  interactionRef={interactionRef}
-                  reducedMotion={reducedMotion}
-                  lowPower={lowPower}
-                  active={inView}
-                  onReady={() => setReady(true)}
-                />
-              </Suspense>
-            </div>
-          )}
-        </div>
+            {/* A soft light sweep across the paintwork, clipped to the car's shape */}
+            {!reducedMotion && (
+              <div
+                aria-hidden
+                className="hero-sheen absolute inset-0 mix-blend-soft-light"
+                style={{
+                  WebkitMaskImage: `url(${car.src})`,
+                  maskImage: `url(${car.src})`,
+                }}
+              />
+            )}
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Bottom bar */}
@@ -188,16 +177,12 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          <motion.div
+          <motion.p
             {...appear(0.6)}
-            className="hidden items-center gap-10 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-ivory/45 lg:flex"
+            className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-ivory/40 lg:block"
           >
-            <span className="flex items-center gap-3">
-              <MoveHorizontal className="size-4 text-gold" strokeWidth={1.5} />
-              {t.hero.dragHint}
-            </span>
-            <span className="text-ivory/30">{t.hero.mascot}</span>
-          </motion.div>
+            {t.hero.mascot}
+          </motion.p>
         </div>
       </div>
 

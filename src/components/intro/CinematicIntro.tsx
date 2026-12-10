@@ -1,38 +1,31 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { useDictionary } from "@/i18n/locale-store";
-import { hasWebGL, useIsLowPowerDevice } from "@/lib/hooks";
 import { markIntroDone, useIntroDone } from "@/lib/introStore";
 import { useScrollLock } from "@/lib/useScrollLock";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { cn } from "@/components/ui/cn";
-import { createInteractionState, type IntroTimeline } from "@/components/three/interaction";
-
-const AE86Scene = dynamic(() => import("@/components/three/AE86Scene"), {
-  ssr: false,
-  loading: () => null,
-});
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Total length of each version, in seconds. */
-const DURATION = { full: 6.6, lite: 4.6 };
+/** Total length of the sequence, in seconds. */
+const DURATION = 5.6;
 const FADE_MS = 900;
+/** Start anyway if the photo is slow to arrive. */
+const MAX_WAIT_MS = 1800;
+
+const car = siteConfig.media.heroCar;
 
 /**
  * Fullscreen opening sequence, shown once per browser session on the homepage.
  *
- * Full version (desktop with WebGL): the 3D AE86 in darkness, pop-up headlights
- * wake up, studio light reveals the silhouette while the camera pulls back,
- * then the wordmark and tagline. Lite version (mobile / no WebGL): the same
- * story told with CSS light and the silhouette illustration.
- *
- * Skippable at any time (button or Escape). Disabled for reduced motion.
+ * In complete darkness the AE86's amber parking lights blink awake, a studio
+ * light sweeps across and reveals the car, then the wordmark and tagline
+ * arrive. Skippable at any time (button or Escape). Disabled for reduced motion.
  */
 export function CinematicIntro() {
   const done = useIntroDone();
@@ -49,14 +42,9 @@ function Cover() {
 
 function IntroSequence() {
   const t = useDictionary();
-  const lowPower = useIsLowPowerDevice();
-  const [full] = useState(() => hasWebGL() && !lowPower);
   const [started, setStarted] = useState(false);
   const [stage, setStage] = useState(0); // 0 dark, 1 wordmark, 2 tagline
   const [leaving, setLeaving] = useState(false);
-  const timelineRef = useRef<IntroTimeline>({ start: null, light: 0, headlights: 0 });
-  const interactionRef = useRef(createInteractionState(-0.32));
-  const skipRef = useRef<HTMLButtonElement>(null);
 
   useScrollLock(true);
 
@@ -65,32 +53,25 @@ function IntroSequence() {
     window.setTimeout(() => markIntroDone(), fast ? 450 : FADE_MS);
   }, []);
 
-  const begin = useCallback(() => {
-    if (timelineRef.current.start !== null) return;
-    timelineRef.current.start = performance.now();
-    setStarted(true);
-  }, []);
+  const begin = useCallback(() => setStarted(true), []);
 
-  // The lite intro starts immediately; the 3D intro starts on its first frame,
-  // or after a short grace period if the model is slow to load.
+  // Starts as soon as the photo has loaded, or after a short grace period.
   useEffect(() => {
-    const id = window.setTimeout(begin, full ? 2500 : 50);
+    const id = window.setTimeout(begin, MAX_WAIT_MS);
     return () => window.clearTimeout(id);
-  }, [full, begin]);
+  }, [begin]);
 
   useEffect(() => {
     if (!started) return;
-    const total = full ? DURATION.full : DURATION.lite;
     const timers = [
-      window.setTimeout(() => setStage(1), (full ? 3.2 : 1.6) * 1000),
-      window.setTimeout(() => setStage(2), (full ? 4.0 : 2.4) * 1000),
-      window.setTimeout(() => finish(), total * 1000 - FADE_MS),
+      window.setTimeout(() => setStage(1), 2.6 * 1000),
+      window.setTimeout(() => setStage(2), 3.3 * 1000),
+      window.setTimeout(() => finish(), DURATION * 1000 - FADE_MS),
     ];
     return () => timers.forEach(window.clearTimeout);
-  }, [started, full, finish]);
+  }, [started, finish]);
 
   useEffect(() => {
-    skipRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") finish(true);
     };
@@ -110,23 +91,7 @@ function IntroSequence() {
       )}
       style={{ transitionDuration: `${FADE_MS}ms` }}
     >
-      {full ? (
-        <div className="absolute inset-0">
-          <Suspense fallback={null}>
-          <AE86Scene
-            interactionRef={interactionRef}
-            introRef={timelineRef}
-            reducedMotion
-            lowPower={false}
-            active={!leaving}
-            idleSpeed={0}
-            onReady={begin}
-          />
-          </Suspense>
-        </div>
-      ) : (
-        <LiteScene started={started} />
-      )}
+      <Scene started={started} onLoad={begin} />
 
       {/* Vignette and letterbox bars for a commercial feel */}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.75)_100%)]" />
@@ -162,7 +127,7 @@ function IntroSequence() {
       </div>
 
       <button
-        ref={skipRef}
+        autoFocus
         type="button"
         onClick={() => finish(true)}
         className="absolute bottom-[calc(7vh+1.25rem)] right-5 z-10 border border-ivory/20 px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-ivory/70 transition-colors duration-300 hover:border-gold hover:text-gold sm:right-10"
@@ -173,32 +138,66 @@ function IntroSequence() {
   );
 }
 
-/** CSS-only version for phones and devices without WebGL. */
-function LiteScene({ started }: { started: boolean }) {
+/** The reveal itself: parking lights, light sweep, car. */
+function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      {/* Silhouette slowly emerging once the headlights fade */}
-      <motion.div
-        initial={{ opacity: 0, scale: 1.08 }}
-        animate={started ? { opacity: 0.7, scale: 1 } : {}}
-        transition={{ duration: 2.6, delay: 1.3, ease: EASE }}
-        className="absolute inset-x-4 top-[26%] h-[34%]"
-      >
-        <Image src={siteConfig.media.ae86Fallback} alt="" fill priority unoptimized sizes="100vw" className="object-contain" />
-      </motion.div>
-      {/* Twin headlights wake up first, head-on, then hand over to the silhouette */}
-      <div className="absolute top-[36%] flex w-full justify-center gap-[22vw]">
-        {[0, 1].map((i) => (
+      <div className="relative aspect-[2400/1326] w-[min(92vw,1100px)] -translate-y-[6vh]">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.08, filter: "brightness(0)" }}
+          animate={started ? { opacity: 1, scale: 1, filter: "brightness(1)" } : {}}
+          transition={{ duration: 2.6, delay: 1.0, ease: EASE }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={car.src}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1200px) 1100px, 92vw"
+            onLoad={onLoad}
+            className="object-contain"
+          />
+          {/* Studio light passing over the paintwork */}
+          <motion.div
+            aria-hidden
+            initial={{ backgroundPosition: "160% 0" }}
+            animate={started ? { backgroundPosition: "-60% 0" } : {}}
+            transition={{ duration: 2.4, delay: 1.3, ease: EASE }}
+            className="absolute inset-0 mix-blend-soft-light [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [background-size:250%_100%] [background-repeat:no-repeat] bg-[linear-gradient(105deg,transparent_35%,rgba(255,250,240,0.95)_48%,transparent_61%)]"
+            style={{ WebkitMaskImage: `url(${car.src})`, maskImage: `url(${car.src})` }}
+          />
+        </motion.div>
+
+        {/* Amber parking lights blink awake in the dark */}
+        {LIGHTS.map((l, i) => (
           <motion.span
             key={i}
             aria-hidden
-            initial={{ opacity: 0, scale: 0.4 }}
-            animate={started ? { opacity: [0, 1, 0.9, 0], scale: [0.4, 1, 1, 1.25] } : {}}
-            transition={{ duration: 2.4, delay: 0.2 + i * 0.12, times: [0, 0.3, 0.65, 1], ease: "easeInOut" }}
-            className="block size-24 rounded-full bg-[radial-gradient(circle,#fffaf0_0%,rgba(243,227,191,0.85)_14%,rgba(184,154,104,0.25)_45%,transparent_70%)]"
+            initial={{ opacity: 0 }}
+            animate={started ? { opacity: [0, 1, 0.15, 1, 0.9, 0] } : {}}
+            transition={{ duration: 3.2, delay: 0.2 + i * 0.06, times: [0, 0.12, 0.2, 0.32, 0.7, 1], ease: "easeInOut" }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#ffe2b0_0%,rgba(255,170,70,0.75)_18%,rgba(255,140,40,0.22)_45%,transparent_70%)]"
+            style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.size}%`, aspectRatio: "1" }}
           />
         ))}
       </div>
+
+      {/* Light falloff on the floor */}
+      <motion.div
+        aria-hidden
+        initial={{ opacity: 0 }}
+        animate={started ? { opacity: 1 } : {}}
+        transition={{ duration: 2.4, delay: 1.4, ease: EASE }}
+        className="absolute inset-x-[10%] top-[60%] h-[22%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(184,154,104,0.18)_0%,transparent_70%)] blur-2xl"
+      />
     </div>
   );
 }
+
+/** Positions of the front indicators in the photo, as % of the image box. */
+const LIGHTS = [
+  { x: 30.5, y: 70, size: 12 },
+  { x: 17.5, y: 79, size: 8 },
+  { x: 3, y: 60, size: 7 },
+];

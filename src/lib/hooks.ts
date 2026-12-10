@@ -31,25 +31,6 @@ export function usePrefersReducedMotion() {
   return useMediaQuery("(prefers-reduced-motion: reduce)");
 }
 
-/** Coarse pointer and small screens get the lighter 3D/intro experience. */
-export function useIsLowPowerDevice() {
-  return useMediaQuery("(max-width: 767px), (pointer: coarse)");
-}
-
-let webglSupport: boolean | null = null;
-export function hasWebGL(): boolean {
-  if (webglSupport !== null) return webglSupport;
-  try {
-    const canvas = document.createElement("canvas");
-    webglSupport = Boolean(
-      canvas.getContext("webgl2") || canvas.getContext("webgl"),
-    );
-  } catch {
-    webglSupport = false;
-  }
-  return webglSupport;
-}
-
 const noopSubscribe = () => () => {};
 
 /** True once running in the browser (false during SSR and hydration). */

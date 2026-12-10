@@ -57,25 +57,17 @@ export const siteConfig = {
     teaserPoster: "/images/teaser-poster.svg",
 
     /**
-     * Licensed Toyota AE86 GLB model, e.g. "/models/ae86.glb".
-     * While `null`, the site renders the built-in procedural AE86 (see README).
+     * Hero photo of the Toyota AE86 Trueno, used on the homepage and in the intro.
+     * Use a cut-out (transparent background) PNG or WebP with the car facing left.
+     * Update width/height to the new file's pixel size when replacing it.
      */
-    ae86Model: null as string | null,
-    /**
-     * How to fit a replacement GLB into the scene. The procedural model is 4.2 m long,
-     * faces +X and sits on y = 0. Tweak these until the GLB matches.
-     * Wheel objects are found by name (`wheelPattern`) and spun around `wheelAxis`.
-     * Front wheels are the ones with a positive X position after `rotationY` is applied.
-     */
-    ae86ModelOptions: {
-      scale: 1,
-      rotationY: 0,
-      positionY: 0,
-      wheelPattern: "wheel",
-      wheelAxis: "z" as "x" | "y" | "z",
+    heroCar: {
+      src: "/images/ae86-trueno.webp",
+      width: 2400,
+      height: 1326,
+      /** Source of the current photo (CC0 public domain, no attribution required). */
+      source: "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Sprinter_Trueno_GT_APEX_(22010314081).jpg",
     },
-    /** Static image shown while 3D loads or when WebGL is unavailable. */
-    ae86Fallback: "/images/ae86-silhouette.svg",
   },
 } as const;
 

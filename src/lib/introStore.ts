@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 /**
  * Tracks whether the cinematic intro has finished for this browser session.
- * The hero waits for it before mounting its own 3D canvas.
+ * The hero waits for it before revealing the car.
  */
 
 export const INTRO_STORAGE_KEY = "kael-intro-seen";

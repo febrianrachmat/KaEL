@@ -40,11 +40,8 @@ const en = {
     primary: "Explore Collection",
     secondary: "Discover Our Story",
     scroll: "Scroll",
-    dragHint: "Drag to rotate",
     mascot: "Toyota AE86 Trueno · our signature",
-    loading: "Preparing the showroom…",
-    canvasLabel:
-      "Interactive 3D model of a Toyota AE86 Trueno. Drag horizontally to rotate.",
+    carAlt: "A white and black Toyota AE86 Sprinter Trueno, the KaEL Motors signature car.",
   },
   video: {
     eyebrow: "The KaEL Film",
@@ -269,11 +266,8 @@ const id: Dictionary = {
     primary: "Jelajahi Koleksi",
     secondary: "Kenali Kisah Kami",
     scroll: "Gulir",
-    dragHint: "Geser untuk memutar",
     mascot: "Toyota AE86 Trueno · ikon kami",
-    loading: "Menyiapkan showroom…",
-    canvasLabel:
-      "Model 3D interaktif Toyota AE86 Trueno. Geser ke samping untuk memutar.",
+    carAlt: "Toyota AE86 Sprinter Trueno putih-hitam, mobil ikonik KaEL Motors.",
   },
   video: {
     eyebrow: "Film KaEL",
