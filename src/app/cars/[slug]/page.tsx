@@ -6,6 +6,8 @@ import { formatRupiah } from "@/lib/formatCurrency";
 import { vehicleDisplayName } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
 import { VehicleDetail } from "@/components/vehicles/VehicleDetail";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { vehicleBreadcrumbJsonLd, vehicleJsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return vehicles.map((v) => ({ slug: v.slug }));
@@ -16,9 +18,13 @@ export async function generateMetadata({ params }: PageProps<"/cars/[slug]">): P
   const vehicle = getVehicleBySlug(slug);
   if (!vehicle) return { title: "Vehicle not found" };
   const name = vehicleDisplayName(vehicle);
+  const description = `${name} · ${formatRupiah(vehicle.price, "Price on request")}. ${vehicle.description.en}`;
+  const path = `/cars/${vehicle.slug}`;
   return {
     title: name,
-    description: `${name} · ${formatRupiah(vehicle.price, "Price on request")}. ${vehicle.description.en}`,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title: `${name} · KaEL Motors`, description, type: "website", url: path, siteName: "KaEL Motors" },
   };
 }
 
@@ -38,7 +44,14 @@ async function CarContent({ params }: { params: PageProps<"/cars/[slug]">["param
   const { slug } = await params;
   const vehicle = getVehicleBySlug(slug);
   if (!vehicle) notFound();
-  return <VehicleDetail vehicle={vehicle} />;
+  const listing = vehicleJsonLd(vehicle);
+  return (
+    <>
+      <JsonLd data={vehicleBreadcrumbJsonLd(vehicle)} />
+      {listing && <JsonLd data={listing} />}
+      <VehicleDetail vehicle={vehicle} />
+    </>
+  );
 }
 
 function DetailSkeleton() {

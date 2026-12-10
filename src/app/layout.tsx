@@ -6,6 +6,8 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { HtmlLang } from "@/components/layout/HtmlLang";
 import { Providers } from "@/components/providers/Providers";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { dealerJsonLd } from "@/lib/structuredData";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -35,7 +37,10 @@ export const metadata: Metadata = {
     description: siteConfig.tagline,
     siteName: siteConfig.name,
     type: "website",
+    locale: "en_US",
+    alternateLocale: ["id_ID"],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -77,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <FloatingWhatsApp />
         </Providers>
+        <JsonLd data={dealerJsonLd()} />
       </body>
     </html>
   );

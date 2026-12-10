@@ -32,11 +32,20 @@ npm run dev        # http://localhost:3000
 ### Deploying to Vercel
 
 Import the repository in Vercel and keep the defaults (framework: Next.js).
-Set one environment variable so metadata and the sitemap use the real domain:
+Set one environment variable so link previews, structured data and the sitemap
+use the real domain:
 
 ```
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```
+
+Without it, the site falls back to Vercel's production domain
+(`VERCEL_PROJECT_PRODUCTION_URL`), so previews still work on `*.vercel.app`.
+Redeploy after changing it.
+
+After deploying, check a car link with the
+[Rich Results Test](https://search.google.com/test/rich-results) and paste it
+in WhatsApp to see the preview. WhatsApp caches previews per URL for a while.
 
 ## Pages
 
@@ -181,6 +190,16 @@ To use your own photo:
 - **Hero.** The AE86 photo slides in from the dark, follows the mouse with a
   gentle parallax, gets a periodic light sweep across the paintwork (clipped to
   the car's shape), and rolls forward and fades as the page scrolls.
+- **Link previews.** Every page shares with a 1200×630 image: a branded AE86
+  card for the site (`src/app/opengraph-image.tsx`) and, for each car, its
+  cover photo with name, year, mileage, gearbox and price or "Sold"
+  (`src/app/cars/[slug]/opengraph-image.tsx`). They are rendered once at build
+  time as small JPEGs (~50–90 KB) because WhatsApp skips heavy images.
+- **Structured data.** JSON-LD for the dealer (`AutoDealer`, every page) and
+  a breadcrumb on car pages. Real listings also get a `Car` schema with the
+  offer (price in IDR, availability). Demo listings are left out on purpose so
+  they never appear in Google as cars for sale: set `demo: false` (or remove
+  it) when a listing is real stock. Code: `src/lib/structuredData.ts`.
 - **Accessibility.** Semantic landmarks, skip link, visible focus, labelled
   controls, focus-trapped dialogs, `prefers-reduced-motion` support.
 

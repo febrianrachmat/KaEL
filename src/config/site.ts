@@ -12,8 +12,16 @@ export const siteConfig = {
   wordmark: "KaEL MOTORS",
   tagline: "Every Car Has a Story.",
   positioning: "From everyday drives to timeless classics.",
-  /** Used for absolute URLs in metadata. Set NEXT_PUBLIC_SITE_URL on Vercel. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * Used for absolute URLs (link previews, sitemap, structured data).
+   * Set NEXT_PUBLIC_SITE_URL to the final domain, e.g. "https://kaelmotors.com".
+   * Without it, Vercel's production domain is used automatically.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 
   contact: {
     /**
