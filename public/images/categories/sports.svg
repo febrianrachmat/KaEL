@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>
+    <radialGradient id="bg-cat-sports" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#26292c"/>
+      <stop offset="0.55" stop-color="#141618"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </radialGradient>
+    <linearGradient id="floor-cat-sports" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c1e"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </linearGradient>
+    <radialGradient id="spot-cat-sports" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8dcc2" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e8dcc2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-cat-sports" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg-cat-sports)"/>
+  <rect y="760" width="1600" height="240" fill="url(#floor-cat-sports)"/>
+  <ellipse cx="800" cy="420" rx="900" ry="560" fill="url(#spot-cat-sports)"/>
+  <line x1="0" y1="760" x2="1600" y2="760" stroke="#e8e5df" stroke-opacity="0.08"/>
+  <ellipse cx="800" cy="768" rx="620" ry="36" fill="url(#shadow-cat-sports)"/>
+  <g transform="translate(245 310) scale(1.5)">
+  <defs>
+    <linearGradient id="body-cat-sports" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efedea"/>
+      <stop offset="0.45" stop-color="#e6e4df"/>
+      <stop offset="1" stop-color="#51504e"/>
+    </linearGradient>
+    <linearGradient id="glass-cat-sports" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2f35"/>
+      <stop offset="0.55" stop-color="#0d1013"/>
+      <stop offset="1" stop-color="#1b2025"/>
+    </linearGradient>
+    <radialGradient id="rim-cat-sports" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#d9d6cf"/>
+      <stop offset="0.6" stop-color="#7c7f84"/>
+      <stop offset="1" stop-color="#3b3d40"/>
+    </radialGradient>
+    <clipPath id="clip-cat-sports"><path d="M0,212 C1.8,204.4 -10,180.8 10,170 C30,159.2 68.9,164.6 111,152 C153.1,139.4 205.3,113 244,100 C282.7,87 295.4,82.9 326,80 C356.6,77.1 379.4,71.4 414,84 C448.6,96.6 468,134.9 518,150 C568,165.1 652.8,161.2 692,168 C731.2,174.8 727.4,179.7 736,188 C744.6,196.3 739.3,209.3 740,214 L740,244 L658.8,244 A74,74 0 1 0 511.2,244 L217.8,244 A74,74 0 1 0 70.2,244 L0,244 Z"/></clipPath>
+    <clipPath id="lower-cat-sports"><rect x="-10" y="210" width="760" height="80"/></clipPath>
+  </defs>
+  
+  
+  <path d="M0,212 C1.8,204.4 -10,180.8 10,170 C30,159.2 68.9,164.6 111,152 C153.1,139.4 205.3,113 244,100 C282.7,87 295.4,82.9 326,80 C356.6,77.1 379.4,71.4 414,84 C448.6,96.6 468,134.9 518,150 C568,165.1 652.8,161.2 692,168 C731.2,174.8 727.4,179.7 736,188 C744.6,196.3 739.3,209.3 740,214 L740,244 L658.8,244 A74,74 0 1 0 511.2,244 L217.8,244 A74,74 0 1 0 70.2,244 L0,244 Z" fill="url(#body-cat-sports)"/>
+  
+  <g clip-path="url(#clip-cat-sports)">
+    <polygon points="255,100 330,88 408,90 503,148" fill="url(#glass-cat-sports)"/>
+    <line x1="385" y1="60" x2="385" y2="150" stroke="url(#body-cat-sports)" stroke-width="12"/>
+    <line x1="0" y1="154" x2="740" y2="154" stroke="#000" stroke-opacity="0.35" stroke-width="2"/>
+    <line x1="0" y1="218" x2="740" y2="218" stroke="#fff" stroke-opacity="0.06" stroke-width="2"/>
+  </g>
+  <path d="M0,212 C1.8,204.4 -10,180.8 10,170 C30,159.2 68.9,164.6 111,152 C153.1,139.4 205.3,113 244,100 C282.7,87 295.4,82.9 326,80 C356.6,77.1 379.4,71.4 414,84 C448.6,96.6 468,134.9 518,150 C568,165.1 652.8,161.2 692,168 C731.2,174.8 727.4,179.7 736,188 C744.6,196.3 739.3,209.3 740,214" fill="none" stroke="#efe9dc" stroke-opacity="0.55" stroke-width="2.2"/>
+  <ellipse cx="730" cy="186" rx="20" ry="7" fill="#d8d3c6" fill-opacity="0.75"/>
+  <rect x="4" y="184" width="16" height="12" fill="#7a1d1d"/>
+  <g>
+    <circle cx="144" cy="238" r="62" fill="#0b0c0d"/>
+    <circle cx="144" cy="238" r="58.3" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="144" cy="238" r="40.9" fill="url(#rim-cat-sports)"/>
+    <line x1="144" y1="238" x2="144" y2="200.8" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="144" y1="238" x2="179.4" y2="226.5" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="144" y1="238" x2="165.9" y2="268.1" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="144" y1="238" x2="122.1" y2="268.1" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="144" y1="238" x2="108.6" y2="226.5" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/>
+    <circle cx="144" cy="238" r="40.9" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="144" cy="238" r="7.4" fill="#3a3c3f"/>
+  </g><g>
+    <circle cx="585" cy="238" r="62" fill="#0b0c0d"/>
+    <circle cx="585" cy="238" r="58.3" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="585" cy="238" r="40.9" fill="url(#rim-cat-sports)"/>
+    <line x1="585" y1="238" x2="585" y2="200.8" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="585" y1="238" x2="620.4" y2="226.5" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="585" y1="238" x2="606.9" y2="268.1" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="585" y1="238" x2="563.1" y2="268.1" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/><line x1="585" y1="238" x2="549.6" y2="226.5" stroke="#2a2c2f" stroke-width="8.1" stroke-linecap="round"/>
+    <circle cx="585" cy="238" r="40.9" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="585" cy="238" r="7.4" fill="#3a3c3f"/>
+  </g></g>
+  <text x="64" y="940" fill="#e8e5df" fill-opacity="0.28" font-family="Manrope, Arial, sans-serif" font-size="18" letter-spacing="6"></text></svg>

@@ -160,8 +160,7 @@ const en = {
     transmission: "Transmission",
     any: "Any",
     availability: "Availability",
-    availableOnly: "Available only",
-    includeSold: "Include sold",
+    availabilityOptions: { all: "All", available: "Available", sold: "Sold" },
     sort: "Sort by",
     sortOptions: {
       newest: "Newest arrivals",
@@ -390,8 +389,7 @@ const id: Dictionary = {
     transmission: "Transmisi",
     any: "Semua",
     availability: "Ketersediaan",
-    availableOnly: "Hanya yang tersedia",
-    includeSold: "Termasuk yang terjual",
+    availabilityOptions: { all: "Semua", available: "Tersedia", sold: "Terjual" },
     sort: "Urutkan",
     sortOptions: {
       newest: "Terbaru masuk",

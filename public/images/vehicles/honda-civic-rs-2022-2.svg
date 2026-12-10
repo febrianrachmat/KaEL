@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>
+    <radialGradient id="bg-honda-civic-rs-2022-b" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#26292c"/>
+      <stop offset="0.55" stop-color="#141618"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </radialGradient>
+    <linearGradient id="floor-honda-civic-rs-2022-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c1e"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </linearGradient>
+    <radialGradient id="spot-honda-civic-rs-2022-b" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b89a68" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#b89a68" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-honda-civic-rs-2022-b" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#07080a"/>
+  <line x1="0" y1="180" x2="1600" y2="60" stroke="#b89a68" stroke-opacity="0.05" stroke-width="1"/><line x1="0" y1="250" x2="1600" y2="130" stroke="#b89a68" stroke-opacity="0.08" stroke-width="2"/><line x1="0" y1="320" x2="1600" y2="200" stroke="#b89a68" stroke-opacity="0.11" stroke-width="1"/><line x1="0" y1="390" x2="1600" y2="270" stroke="#b89a68" stroke-opacity="0.05" stroke-width="2"/><line x1="0" y1="460" x2="1600" y2="340" stroke="#b89a68" stroke-opacity="0.08" stroke-width="1"/><line x1="0" y1="530" x2="1600" y2="410" stroke="#b89a68" stroke-opacity="0.11" stroke-width="2"/><line x1="0" y1="600" x2="1600" y2="480" stroke="#b89a68" stroke-opacity="0.05" stroke-width="1"/>
+  <ellipse cx="420" cy="560" rx="900" ry="520" fill="url(#spot-honda-civic-rs-2022-b)"/>
+  <rect y="780" width="1600" height="220" fill="#0b0c0e"/>
+  <ellipse cx="800" cy="788" rx="580" ry="32" fill="url(#shadow-honda-civic-rs-2022-b)"/>
+  <g transform="translate(1318 360) scale(-1.4 1.4)">
+  <defs>
+    <linearGradient id="body-honda-civic-rs-2022-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#77899f"/>
+      <stop offset="0.45" stop-color="#2d4a6b"/>
+      <stop offset="1" stop-color="#101a25"/>
+    </linearGradient>
+    <linearGradient id="glass-honda-civic-rs-2022-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2f35"/>
+      <stop offset="0.55" stop-color="#0d1013"/>
+      <stop offset="1" stop-color="#1b2025"/>
+    </linearGradient>
+    <radialGradient id="rim-honda-civic-rs-2022-b" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#d9d6cf"/>
+      <stop offset="0.6" stop-color="#7c7f84"/>
+      <stop offset="1" stop-color="#3b3d40"/>
+    </radialGradient>
+    <clipPath id="clip-honda-civic-rs-2022-b"><path d="M0,222 C1.6,212.3 -7,181 9,168 C25,155 58,154.7 89,150 C120,145.3 148.4,155.7 181,142 C213.6,128.3 228.1,86.6 270,74 C311.9,61.4 369.4,59.8 414,72 C458.6,84.2 469.2,126.9 518,142 C566.8,157.1 646.1,149.5 685,156 C723.9,162.5 724.1,165.4 734,178 C743.9,190.6 738.9,217.4 740,226 L740,248 L663.6,248 A72,72 0 1 0 520.4,248 L212.6,248 A72,72 0 1 0 69.4,248 L0,248 Z"/></clipPath>
+    <clipPath id="lower-honda-civic-rs-2022-b"><rect x="-10" y="214" width="760" height="80"/></clipPath>
+  </defs>
+  
+  
+  <path d="M0,222 C1.6,212.3 -7,181 9,168 C25,155 58,154.7 89,150 C120,145.3 148.4,155.7 181,142 C213.6,128.3 228.1,86.6 270,74 C311.9,61.4 369.4,59.8 414,72 C458.6,84.2 469.2,126.9 518,142 C566.8,157.1 646.1,149.5 685,156 C723.9,162.5 724.1,165.4 734,178 C743.9,190.6 738.9,217.4 740,226 L740,248 L663.6,248 A72,72 0 1 0 520.4,248 L212.6,248 A72,72 0 1 0 69.4,248 L0,248 Z" fill="url(#body-honda-civic-rs-2022-b)"/>
+  
+  <g clip-path="url(#clip-honda-civic-rs-2022-b)">
+    <polygon points="194,140 275,84 408,82 503,140" fill="url(#glass-honda-civic-rs-2022-b)"/>
+    <line x1="348" y1="60" x2="348" y2="150" stroke="url(#body-honda-civic-rs-2022-b)" stroke-width="12"/>
+    <line x1="0" y1="146" x2="740" y2="146" stroke="#000" stroke-opacity="0.35" stroke-width="2"/>
+    <line x1="0" y1="222" x2="740" y2="222" stroke="#fff" stroke-opacity="0.06" stroke-width="2"/>
+  </g>
+  <path d="M0,222 C1.6,212.3 -7,181 9,168 C25,155 58,154.7 89,150 C120,145.3 148.4,155.7 181,142 C213.6,128.3 228.1,86.6 270,74 C311.9,61.4 369.4,59.8 414,72 C458.6,84.2 469.2,126.9 518,142 C566.8,157.1 646.1,149.5 685,156 C723.9,162.5 724.1,165.4 734,178 C743.9,190.6 738.9,217.4 740,226" fill="none" stroke="#efe9dc" stroke-opacity="0.55" stroke-width="2.2"/>
+  <ellipse cx="723" cy="174" rx="20" ry="7" fill="#fff6dc" filter="url(#glow)"/>
+  <rect x="3" y="182" width="16" height="12" fill="#7a1d1d"/>
+  <g>
+    <circle cx="141" cy="240" r="60" fill="#0b0c0d"/>
+    <circle cx="141" cy="240" r="56.4" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="141" cy="240" r="39.6" fill="url(#rim-honda-civic-rs-2022-b)"/>
+    <line x1="141" y1="240" x2="141" y2="204" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="141" y1="240" x2="175.2" y2="228.9" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="141" y1="240" x2="162.2" y2="269.1" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="141" y1="240" x2="119.8" y2="269.1" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="141" y1="240" x2="106.8" y2="228.9" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/>
+    <circle cx="141" cy="240" r="39.6" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="141" cy="240" r="7.2" fill="#3a3c3f"/>
+  </g><g>
+    <circle cx="592" cy="240" r="60" fill="#0b0c0d"/>
+    <circle cx="592" cy="240" r="56.4" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="592" cy="240" r="39.6" fill="url(#rim-honda-civic-rs-2022-b)"/>
+    <line x1="592" y1="240" x2="592" y2="204" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="592" y1="240" x2="626.2" y2="228.9" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="592" y1="240" x2="613.2" y2="269.1" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="592" y1="240" x2="570.8" y2="269.1" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/><line x1="592" y1="240" x2="557.8" y2="228.9" stroke="#2a2c2f" stroke-width="7.8" stroke-linecap="round"/>
+    <circle cx="592" cy="240" r="39.6" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="592" cy="240" r="7.2" fill="#3a3c3f"/>
+  </g></g>
+  <text x="64" y="940" fill="#e8e5df" fill-opacity="0.28" font-family="Manrope, Arial, sans-serif" font-size="18" letter-spacing="6">KaEL MOTORS · ILLUSTRATION</text></svg>

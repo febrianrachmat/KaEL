@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>
+    <radialGradient id="bg-honda-brio-rs-2022-c" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#26292c"/>
+      <stop offset="0.55" stop-color="#141618"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </radialGradient>
+    <linearGradient id="floor-honda-brio-rs-2022-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c1e"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </linearGradient>
+    <radialGradient id="spot-honda-brio-rs-2022-c" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8dcc2" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e8dcc2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-honda-brio-rs-2022-c" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg-honda-brio-rs-2022-c)"/>
+  <ellipse cx="900" cy="300" rx="1100" ry="800" fill="url(#spot-honda-brio-rs-2022-c)"/>
+  <g transform="translate(-961.2 -70) scale(2.8)">
+  <defs>
+    <linearGradient id="body-honda-brio-rs-2022-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c37175"/>
+      <stop offset="0.45" stop-color="#a3242b"/>
+      <stop offset="1" stop-color="#390d0f"/>
+    </linearGradient>
+    <linearGradient id="glass-honda-brio-rs-2022-c" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2f35"/>
+      <stop offset="0.55" stop-color="#0d1013"/>
+      <stop offset="1" stop-color="#1b2025"/>
+    </linearGradient>
+    <radialGradient id="rim-honda-brio-rs-2022-c" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#d9d6cf"/>
+      <stop offset="0.6" stop-color="#7c7f84"/>
+      <stop offset="1" stop-color="#3b3d40"/>
+    </radialGradient>
+    <clipPath id="clip-honda-brio-rs-2022-c"><path d="M0,226 C1.1,212.3 2,170.9 6,150 C10,129.1 8.5,122.6 22,110 C35.5,97.4 15.7,86.8 81,80 C146.3,73.2 307.6,61.2 385,72 C462.4,82.8 457,124.5 511,140 C565,155.5 644.9,150.4 685,158 C725.1,165.6 724.1,169.4 734,182 C743.9,194.6 738.9,219.7 740,228 L740,250 L668.5,250 A70,70 0 1 0 529.5,250 L202.5,250 A70,70 0 1 0 63.5,250 L0,250 Z"/></clipPath>
+    <clipPath id="lower-honda-brio-rs-2022-c"><rect x="-10" y="216" width="760" height="80"/></clipPath>
+  </defs>
+  
+  
+  <path d="M0,226 C1.1,212.3 2,170.9 6,150 C10,129.1 8.5,122.6 22,110 C35.5,97.4 15.7,86.8 81,80 C146.3,73.2 307.6,61.2 385,72 C462.4,82.8 457,124.5 511,140 C565,155.5 644.9,150.4 685,158 C725.1,165.6 724.1,169.4 734,182 C743.9,194.6 738.9,219.7 740,228 L740,250 L668.5,250 A70,70 0 1 0 529.5,250 L202.5,250 A70,70 0 1 0 63.5,250 L0,250 Z" fill="url(#body-honda-brio-rs-2022-c)"/>
+  
+  <g clip-path="url(#clip-honda-brio-rs-2022-c)">
+    <polygon points="30,140 44,105 89,88 379,82 494,140" fill="url(#glass-honda-brio-rs-2022-c)"/>
+    <line x1="222" y1="60" x2="222" y2="150" stroke="url(#body-honda-brio-rs-2022-c)" stroke-width="12"/>
+    <line x1="0" y1="146" x2="740" y2="146" stroke="#000" stroke-opacity="0.35" stroke-width="2"/>
+    <line x1="0" y1="224" x2="740" y2="224" stroke="#fff" stroke-opacity="0.06" stroke-width="2"/>
+  </g>
+  <path d="M0,226 C1.1,212.3 2,170.9 6,150 C10,129.1 8.5,122.6 22,110 C35.5,97.4 15.7,86.8 81,80 C146.3,73.2 307.6,61.2 385,72 C462.4,82.8 457,124.5 511,140 C565,155.5 644.9,150.4 685,158 C725.1,165.6 724.1,169.4 734,182 C743.9,194.6 738.9,219.7 740,228" fill="none" stroke="#efe9dc" stroke-opacity="0.55" stroke-width="2.2"/>
+  <ellipse cx="723" cy="176" rx="20" ry="7" fill="#fff6dc" filter="url(#glow)"/>
+  <rect x="0" y="164" width="16" height="12" fill="#7a1d1d"/>
+  <g>
+    <circle cx="133" cy="242" r="58" fill="#0b0c0d"/>
+    <circle cx="133" cy="242" r="54.5" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="133" cy="242" r="38.3" fill="url(#rim-honda-brio-rs-2022-c)"/>
+    <line x1="133" y1="242" x2="133" y2="207.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="133" y1="242" x2="166.1" y2="231.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="133" y1="242" x2="153.5" y2="270.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="133" y1="242" x2="112.5" y2="270.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="133" y1="242" x2="99.9" y2="231.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="133" cy="242" r="38.3" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="133" cy="242" r="7" fill="#3a3c3f"/>
+  </g><g>
+    <circle cx="599" cy="242" r="58" fill="#0b0c0d"/>
+    <circle cx="599" cy="242" r="54.5" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="599" cy="242" r="38.3" fill="url(#rim-honda-brio-rs-2022-c)"/>
+    <line x1="599" y1="242" x2="599" y2="207.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="599" y1="242" x2="632.1" y2="231.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="599" y1="242" x2="619.5" y2="270.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="599" y1="242" x2="578.5" y2="270.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/><line x1="599" y1="242" x2="565.9" y2="231.2" stroke="#2a2c2f" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="599" cy="242" r="38.3" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="599" cy="242" r="7" fill="#3a3c3f"/>
+  </g></g>
+  <text x="64" y="940" fill="#e8e5df" fill-opacity="0.28" font-family="Manrope, Arial, sans-serif" font-size="18" letter-spacing="6">KaEL MOTORS · ILLUSTRATION</text></svg>

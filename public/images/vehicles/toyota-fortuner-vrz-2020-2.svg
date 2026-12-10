@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>
+    <radialGradient id="bg-toyota-fortuner-vrz-2020-b" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#26292c"/>
+      <stop offset="0.55" stop-color="#141618"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </radialGradient>
+    <linearGradient id="floor-toyota-fortuner-vrz-2020-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c1e"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </linearGradient>
+    <radialGradient id="spot-toyota-fortuner-vrz-2020-b" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b89a68" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#b89a68" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-toyota-fortuner-vrz-2020-b" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#07080a"/>
+  <line x1="0" y1="180" x2="1600" y2="60" stroke="#b89a68" stroke-opacity="0.05" stroke-width="1"/><line x1="0" y1="250" x2="1600" y2="130" stroke="#b89a68" stroke-opacity="0.08" stroke-width="2"/><line x1="0" y1="320" x2="1600" y2="200" stroke="#b89a68" stroke-opacity="0.11" stroke-width="1"/><line x1="0" y1="390" x2="1600" y2="270" stroke="#b89a68" stroke-opacity="0.05" stroke-width="2"/><line x1="0" y1="460" x2="1600" y2="340" stroke="#b89a68" stroke-opacity="0.08" stroke-width="1"/><line x1="0" y1="530" x2="1600" y2="410" stroke="#b89a68" stroke-opacity="0.11" stroke-width="2"/><line x1="0" y1="600" x2="1600" y2="480" stroke="#b89a68" stroke-opacity="0.05" stroke-width="1"/>
+  <ellipse cx="420" cy="560" rx="900" ry="520" fill="url(#spot-toyota-fortuner-vrz-2020-b)"/>
+  <rect y="780" width="1600" height="220" fill="#0b0c0e"/>
+  <ellipse cx="800" cy="788" rx="580" ry="32" fill="url(#shadow-toyota-fortuner-vrz-2020-b)"/>
+  <g transform="translate(1318 360) scale(-1.4 1.4)">
+  <defs>
+    <linearGradient id="body-toyota-fortuner-vrz-2020-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b6c6d"/>
+      <stop offset="0.45" stop-color="#1c1d1f"/>
+      <stop offset="1" stop-color="#0a0a0b"/>
+    </linearGradient>
+    <linearGradient id="glass-toyota-fortuner-vrz-2020-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2f35"/>
+      <stop offset="0.55" stop-color="#0d1013"/>
+      <stop offset="1" stop-color="#1b2025"/>
+    </linearGradient>
+    <radialGradient id="rim-toyota-fortuner-vrz-2020-b" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#d9d6cf"/>
+      <stop offset="0.6" stop-color="#7c7f84"/>
+      <stop offset="1" stop-color="#3b3d40"/>
+    </radialGradient>
+    <clipPath id="clip-toyota-fortuner-vrz-2020-b"><path d="M0,230 C0.7,208.4 0.6,138.8 4,110 C7.4,81.2 7.7,79.7 19,70 C30.3,60.3 -10.8,58.9 67,56 C144.8,53.1 364.4,42.8 451,54 C537.6,65.2 501.9,103.2 548,118 C594.1,132.8 673,128.4 707,136 C741,143.6 731.1,142.7 737,160 C742.9,177.3 739.5,219 740,232 L740,248 L668,248 A82,82 0 1 0 508,248 L224,248 A82,82 0 1 0 64,248 L0,248 Z"/></clipPath>
+    <clipPath id="lower-toyota-fortuner-vrz-2020-b"><rect x="-10" y="214" width="760" height="80"/></clipPath>
+  </defs>
+  
+  
+  <path d="M0,230 C0.7,208.4 0.6,138.8 4,110 C7.4,81.2 7.7,79.7 19,70 C30.3,60.3 -10.8,58.9 67,56 C144.8,53.1 364.4,42.8 451,54 C537.6,65.2 501.9,103.2 548,118 C594.1,132.8 673,128.4 707,136 C741,143.6 731.1,142.7 737,160 C742.9,177.3 739.5,219 740,232 L740,248 L668,248 A82,82 0 1 0 508,248 L224,248 A82,82 0 1 0 64,248 L0,248 Z" fill="url(#body-toyota-fortuner-vrz-2020-b)"/>
+  
+  <g clip-path="url(#clip-toyota-fortuner-vrz-2020-b)">
+    <polygon points="22,118 30,80 71,66 445,64 531,118" fill="url(#glass-toyota-fortuner-vrz-2020-b)"/>
+    <line x1="178" y1="60" x2="178" y2="150" stroke="url(#body-toyota-fortuner-vrz-2020-b)" stroke-width="12"/><line x1="326" y1="60" x2="326" y2="150" stroke="url(#body-toyota-fortuner-vrz-2020-b)" stroke-width="12"/>
+    <line x1="0" y1="124" x2="740" y2="124" stroke="#000" stroke-opacity="0.35" stroke-width="2"/>
+    <line x1="0" y1="222" x2="740" y2="222" stroke="#fff" stroke-opacity="0.06" stroke-width="2"/>
+  </g>
+  <path d="M0,230 C0.7,208.4 0.6,138.8 4,110 C7.4,81.2 7.7,79.7 19,70 C30.3,60.3 -10.8,58.9 67,56 C144.8,53.1 364.4,42.8 451,54 C537.6,65.2 501.9,103.2 548,118 C594.1,132.8 673,128.4 707,136 C741,143.6 731.1,142.7 737,160 C742.9,177.3 739.5,219 740,232" fill="none" stroke="#efe9dc" stroke-opacity="0.55" stroke-width="2.2"/>
+  <ellipse cx="745" cy="154" rx="20" ry="7" fill="#fff6dc" filter="url(#glow)"/>
+  <rect x="-2" y="124" width="16" height="12" fill="#7a1d1d"/>
+  <g>
+    <circle cx="144" cy="230" r="70" fill="#0b0c0d"/>
+    <circle cx="144" cy="230" r="65.8" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="144" cy="230" r="46.2" fill="url(#rim-toyota-fortuner-vrz-2020-b)"/>
+    <line x1="144" y1="230" x2="144" y2="188" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="144" y1="230" x2="183.9" y2="217" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="144" y1="230" x2="168.7" y2="264" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="144" y1="230" x2="119.3" y2="264" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="144" y1="230" x2="104.1" y2="217" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/>
+    <circle cx="144" cy="230" r="46.2" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="144" cy="230" r="8.4" fill="#3a3c3f"/>
+  </g><g>
+    <circle cx="588" cy="230" r="70" fill="#0b0c0d"/>
+    <circle cx="588" cy="230" r="65.8" fill="none" stroke="#1d1f21" stroke-width="2"/>
+    <circle cx="588" cy="230" r="46.2" fill="url(#rim-toyota-fortuner-vrz-2020-b)"/>
+    <line x1="588" y1="230" x2="588" y2="188" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="588" y1="230" x2="627.9" y2="217" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="588" y1="230" x2="612.7" y2="264" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="588" y1="230" x2="563.3" y2="264" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/><line x1="588" y1="230" x2="548.1" y2="217" stroke="#2a2c2f" stroke-width="9.1" stroke-linecap="round"/>
+    <circle cx="588" cy="230" r="46.2" fill="none" stroke="#b89a68" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="588" cy="230" r="8.4" fill="#3a3c3f"/>
+  </g></g>
+  <text x="64" y="940" fill="#e8e5df" fill-opacity="0.28" font-family="Manrope, Arial, sans-serif" font-size="18" letter-spacing="6">KaEL MOTORS · ILLUSTRATION</text></svg>
