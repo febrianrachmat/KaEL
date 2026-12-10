@@ -28,10 +28,9 @@ export function AboutView() {
       <Reveal>
         <div className="relative mx-auto aspect-[16/9] max-w-[1600px] overflow-hidden sm:aspect-[21/9]">
           <Image
-            src="/images/about-showroom.svg"
+            src="/images/about-ae86-detail.webp"
             alt=""
             fill
-            unoptimized
             sizes="100vw"
             className="object-cover"
           />

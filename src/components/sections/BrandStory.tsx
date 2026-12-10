@@ -43,17 +43,16 @@ export function BrandStory() {
           <div ref={imageWrap} className="relative aspect-[4/5] overflow-hidden bg-graphite sm:aspect-[5/4] lg:aspect-[4/5]">
             <motion.div style={{ y }} className="absolute -inset-y-[10%] inset-x-0">
               <Image
-                src="/images/about-detail.svg"
+                src="/images/story-ae86-interior.webp"
                 alt=""
                 fill
-                unoptimized
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </motion.div>
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-obsidian/60 to-transparent" />
             <p className="absolute bottom-6 left-6 font-display text-2xl italic text-ivory/80">
-              Toyota AE86 · 1985
+              Toyota AE86 · Corolla Levin
             </p>
           </div>
         </div>

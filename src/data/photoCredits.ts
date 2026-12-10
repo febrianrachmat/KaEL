@@ -15,6 +15,18 @@ export type PhotoCredit = {
 };
 
 export const photoCredits: Record<string, PhotoCredit> = {
+  "/images/story-ae86-interior.webp": {
+    "author": "先従隗始",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Corolla_Levin_2door_1600GT_APEX_Sports_Package_(24041410593).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "/images/about-ae86-detail.webp": {
+    "author": "先従隗始",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Corolla_Levin_3door_1600GTV_(No.39)_(22101611254).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
   "/images/ae86-trueno.webp": {
     "author": "先従隗始",
     "license": "CC0",
