@@ -278,8 +278,18 @@ for (const [cat, type, color] of CATEGORIES) {
   write(`categories/${cat}.svg`, profile(type, color, `cat-${cat}`, ""));
 }
 
+/** Car only, transparent background (used as the hero/intro fallback). */
+function cutout(type, color, id) {
+  const s = 1.5;
+  const tx = (1600 - LEN * s) / 2;
+  const ty = 700 - 300 * s;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800">${sceneDefs(id, "#e8dcc2")}
+  <ellipse cx="800" cy="708" rx="600" ry="34" fill="url(#shadow-${id})"/>
+  <g transform="translate(${f(tx)} ${f(ty)}) scale(${s})">${car(type, color, id)}</g></svg>\n`;
+}
+
 /* --------------------------------------------------------------- brand art */
-write("ae86-silhouette.svg", profile("ae86", "#ecebe6", "ae86", ""));
+write("ae86-silhouette.svg", cutout("ae86", "#ecebe6", "ae86"));
 write("about-showroom.svg", night("luxury", "#16181a", "about-a", ""));
 write("about-detail.svg", detail("ae86", "#ecebe6", "about-b", ""));
 

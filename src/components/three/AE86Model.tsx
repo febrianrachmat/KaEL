@@ -172,9 +172,35 @@ function useCarGeometry() {
   }, []);
 }
 
+function glowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const ctx = c.getContext("2d");
+  if (ctx) {
+    const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, "rgba(255,250,235,1)");
+    g.addColorStop(0.18, "rgba(255,236,196,0.75)");
+    g.addColorStop(0.5, "rgba(184,154,104,0.18)");
+    g.addColorStop(1, "rgba(184,154,104,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function useCarMaterials() {
   return useMemo(
     () => ({
+      glow: new THREE.SpriteMaterial({
+        map: glowTexture(),
+        color: "#ffffff",
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
       paint: new THREE.MeshPhysicalMaterial({
         color: "#f6f5f0",
         roughness: 0.2,
@@ -299,7 +325,9 @@ export const AE86Model = forwardRef<CarHandle>(function AE86Model(_, ref) {
         const y = THREE.MathUtils.lerp(0.676, 0.8, lift);
         if (podLeftRef.current) podLeftRef.current.position.y = y;
         if (podRightRef.current) podRightRef.current.position.y = y;
-        mat.lens.emissiveIntensity = THREE.MathUtils.smoothstep(a, 0.35, 1) * 4;
+        const glow = THREE.MathUtils.smoothstep(a, 0.35, 1);
+        mat.lens.emissiveIntensity = glow * 4;
+        mat.glow.opacity = glow;
       },
     }),
     [mat],
@@ -363,6 +391,7 @@ export const AE86Model = forwardRef<CarHandle>(function AE86Model(_, ref) {
           <mesh material={mat.lens} position={[0.111, 0, 0]}>
             <boxGeometry args={[0.004, 0.09, 0.3]} />
           </mesh>
+          <sprite material={mat.glow} position={[0.2, 0, 0]} scale={[1.1, 1.1, 1]} />
         </group>
       ))}
 

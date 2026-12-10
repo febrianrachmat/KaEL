@@ -12,8 +12,12 @@ export const INTRO_STORAGE_KEY = "kael-intro-seen";
 const listeners = new Set<() => void>();
 let done: boolean | null = null;
 
+/** If the page took this long to become interactive, skip the intro entirely. */
+const SLOW_LOAD_MS = 5500;
+
 function initial(): boolean {
   if (document.documentElement.dataset.intro === "seen") return true;
+  if (performance.now() > SLOW_LOAD_MS) return true;
   try {
     if (window.sessionStorage.getItem(INTRO_STORAGE_KEY)) return true;
   } catch {

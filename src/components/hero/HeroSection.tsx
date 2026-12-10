@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,7 +14,7 @@ import { hasWebGL, useIsClient, useIsLowPowerDevice, usePrefersReducedMotion } f
 import { useIntroDone } from "@/lib/introStore";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
-import { createInteractionState, useCarInteraction } from "@/components/three/CarControls";
+import { createInteractionState, useCarInteraction } from "@/components/three/interaction";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -134,7 +134,7 @@ export function HeroSection() {
           <div
             aria-hidden
             className={cn(
-              "absolute inset-0 transition-opacity duration-1000 ease-luxe [mask-image:radial-gradient(ellipse_60%_60%_at_50%_55%,#000_55%,transparent_100%)]",
+              "absolute inset-[6%] transition-opacity duration-1000 ease-luxe",
               ready ? "opacity-0" : "opacity-100",
             )}
           >
@@ -156,13 +156,15 @@ export function HeroSection() {
                 ready ? "opacity-100" : "opacity-0",
               )}
             >
-              <AE86Scene
-                interactionRef={interactionRef}
-                reducedMotion={reducedMotion}
-                lowPower={lowPower}
-                active={inView}
-                onReady={() => setReady(true)}
-              />
+              <Suspense fallback={null}>
+                <AE86Scene
+                  interactionRef={interactionRef}
+                  reducedMotion={reducedMotion}
+                  lowPower={lowPower}
+                  active={inView}
+                  onReady={() => setReady(true)}
+                />
+              </Suspense>
             </div>
           )}
         </div>

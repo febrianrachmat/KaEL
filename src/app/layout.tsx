@@ -58,6 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <noscript>
+          <style>{`[data-intro-overlay]{display:none!important}`}</style>
+        </noscript>
       </head>
       <body className="min-h-dvh bg-obsidian text-ivory">
         <a

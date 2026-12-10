@@ -7,14 +7,9 @@ import * as THREE from "three";
 import { siteConfig } from "@/config/site";
 import { AE86Model, type CarHandle } from "./AE86Model";
 import { AE86GLB } from "./AE86GLB";
-import { CarRig, type InteractionState } from "./CarControls";
-
-export type SceneLevels = {
-  /** 0..1 overall studio light (used by the intro to fade the scene in). */
-  light: number;
-  /** 0..1 headlight pop-up and glow. */
-  headlights: number;
-};
+import { CarRig } from "./CarControls";
+import { IntroDirector } from "./IntroDirector";
+import type { InteractionState, IntroTimeline, SceneLevels } from "./interaction";
 
 type Props = {
   interactionRef: RefObject<InteractionState>;
@@ -24,8 +19,8 @@ type Props = {
   active: boolean;
   /** Live-tweakable levels. The hero uses full light; the intro animates them. */
   levelsRef?: RefObject<SceneLevels>;
-  /** Replaces the default responsive camera (the intro flies its own camera). */
-  cameraRig?: React.ReactNode;
+  /** Intro mode: the camera follows the intro timeline instead of framing responsively. */
+  introRef?: RefObject<IntroTimeline>;
   idleSpeed?: number;
   onReady?: () => void;
 };
@@ -142,7 +137,7 @@ export default function AE86Scene({
   lowPower,
   active,
   levelsRef,
-  cameraRig,
+  introRef,
   idleSpeed,
   onReady,
 }: Props) {
@@ -162,9 +157,9 @@ export default function AE86Scene({
         requestAnimationFrame(() => onReady?.());
       }}
     >
-      {cameraRig ?? <ResponsiveCamera />}
+      {introRef ? <IntroDirector timelineRef={introRef} /> : <ResponsiveCamera />}
       <Studio lowPower={lowPower} />
-      <LevelDriver levelsRef={levelsRef} carRef={carRef} />
+      <LevelDriver levelsRef={introRef ?? levelsRef} carRef={carRef} />
       <Suspense fallback={null}>
         <CarRig stateRef={interactionRef} carRef={carRef} reducedMotion={reducedMotion} idleSpeed={idleSpeed}>
           <Car carRef={carRef} />
