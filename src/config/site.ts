@@ -73,6 +73,14 @@ export const siteConfig = {
       src: "/images/ae86-trueno.webp",
       width: 2400,
       height: 1326,
+      /**
+       * Small white silhouette with the same outline (alpha only), used to clip
+       * light effects to the car. Regenerate it when replacing the photo:
+       * resize to 1000px wide and keep only the alpha channel.
+       */
+      mask: "/images/ae86-trueno-mask.webp",
+      /** Same value in the intro and the hero so the photo downloads once. */
+      sizes: "(min-width: 1200px) 1100px, 100vw",
       /** Source of the current photo (CC0 public domain, no attribution required). */
       source: "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Sprinter_Trueno_GT_APEX_(22010314081).jpg",
     },

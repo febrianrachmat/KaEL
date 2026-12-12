@@ -49,7 +49,7 @@ const en = {
     eyebrow: "Sources",
     title: "PHOTO CREDITS",
     support:
-      "The photos on this website are illustrative and come from Wikimedia Commons under free licences. They were cropped and resized for the site. Thank you to the photographers below.",
+      "The photos on this website are illustrative and come from Wikimedia Commons under free licences. They were cropped and resized for the site, and number plates were blurred. Thank you to the photographers below.",
     photo: "Photo",
     author: "Author",
     license: "Licence",
@@ -405,7 +405,7 @@ const id: Dictionary = {
     eyebrow: "Sumber",
     title: "PHOTO CREDITS",
     support:
-      "Foto di website ini bersifat ilustrasi dan berasal dari Wikimedia Commons dengan lisensi bebas. Foto telah dipotong dan diubah ukurannya untuk website ini. Terima kasih kepada para fotografer berikut.",
+      "Foto di website ini bersifat ilustrasi dan berasal dari Wikimedia Commons dengan lisensi bebas. Foto telah dipotong, diubah ukurannya, dan plat nomornya diburamkan untuk website ini. Terima kasih kepada para fotografer berikut.",
     photo: "Foto",
     author: "Fotografer",
     license: "Lisensi",

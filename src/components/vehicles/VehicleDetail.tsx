@@ -28,7 +28,7 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
       <Container>
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ivory/45">
+          <ol className="flex flex-wrap items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ivory/55">
             <li>
               <Link href="/" className="transition-colors hover:text-gold">
                 {t.detail.breadcrumbHome}
@@ -74,14 +74,14 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
               </p>
 
               <div className="mt-8 border-y border-line py-6">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/45">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">
                   {t.vehicle.price}
                 </p>
                 <p
                   className={cn(
                     "mt-2 font-display text-4xl",
                     vehicle.price === null ? "italic text-ivory/85" : "text-gold-soft",
-                    sold && "text-ivory/40 line-through decoration-1",
+                    sold && "text-ivory/55 line-through decoration-1",
                   )}
                 >
                   {text.price}
@@ -90,15 +90,15 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
 
               <dl className="mt-6 grid grid-cols-3 gap-4 text-sm">
                 <div>
-                  <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/40">{t.vehicle.year}</dt>
+                  <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">{t.vehicle.year}</dt>
                   <dd className="mt-1 text-ivory">{vehicle.year}</dd>
                 </div>
                 <div>
-                  <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/40">{t.vehicle.mileage}</dt>
+                  <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">{t.vehicle.mileage}</dt>
                   <dd className="mt-1 text-ivory">{text.mileage}</dd>
                 </div>
                 <div>
-                  <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/40">{t.vehicle.transmission}</dt>
+                  <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">{t.vehicle.transmission}</dt>
                   <dd className="mt-1 text-ivory">{text.transmission}</dd>
                 </div>
               </dl>
@@ -131,7 +131,7 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
                   </span>
                 </Link>
               )}
-              <p className="mt-6 text-xs leading-relaxed text-ivory/35">{t.detail.disclaimer}</p>
+              <p className="mt-6 text-xs leading-relaxed text-ivory/55">{t.detail.disclaimer}</p>
             </div>
           </aside>
         </div>

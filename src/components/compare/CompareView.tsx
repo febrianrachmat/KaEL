@@ -109,7 +109,7 @@ function CompareTable({ list }: { list: Vehicle[] }) {
           className={cn(
             "font-display text-2xl",
             v.price === null ? "italic text-ivory/75" : "text-gold-soft",
-            v.status === "sold" && "text-ivory/40 line-through decoration-1",
+            v.status === "sold" && "text-ivory/55 line-through decoration-1",
           )}
         >
           {formatRupiah(v.price, t.vehicle.priceOnRequest)}
@@ -158,7 +158,7 @@ function CompareTable({ list }: { list: Vehicle[] }) {
   ];
 
   const labelCell =
-    "sticky left-0 z-10 w-24 bg-obsidian py-5 pr-4 text-left align-top text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/45 sm:w-44";
+    "sticky left-0 z-10 w-24 bg-obsidian py-5 pr-4 text-left align-top text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/55 sm:w-44";
   const filler = Array.from({ length: empty }, (_, i) => <td key={`f-${i}`} className="border-l border-line" />);
 
   return (
@@ -193,19 +193,19 @@ function CompareTable({ list }: { list: Vehicle[] }) {
                       {v.model}
                     </Link>
                   </p>
-                  <p className="mt-1 text-xs text-ivory/50">{[v.variant, v.year].filter(Boolean).join(" · ")}</p>
+                  <p className="mt-1 text-xs text-ivory/55">{[v.variant, v.year].filter(Boolean).join(" · ")}</p>
                 </th>
               ))}
               {Array.from({ length: empty }, (_, i) => (
                 <td key={`add-${i}`} className="border-l border-line px-4 pb-6 align-top sm:px-6">
                   <Link
                     href="/collection"
-                    className="flex aspect-[16/10] flex-col items-center justify-center gap-3 border border-dashed border-ivory/20 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-ivory/45 transition-colors hover:border-gold hover:text-gold"
+                    className="flex aspect-[16/10] flex-col items-center justify-center gap-3 border border-dashed border-ivory/20 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-ivory/55 transition-colors hover:border-gold hover:text-gold"
                   >
                     <Plus aria-hidden className="size-5" strokeWidth={1.4} />
                     {t.compare.addAnother}
                   </Link>
-                  {list.length < 2 && <p className="mt-4 text-xs text-ivory/45">{t.compare.needMore}</p>}
+                  {list.length < 2 && <p className="mt-4 text-xs text-ivory/55">{t.compare.needMore}</p>}
                 </td>
               ))}
             </tr>
@@ -262,7 +262,7 @@ function CompareTable({ list }: { list: Vehicle[] }) {
       </div>
 
       <div className="mt-14 flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md text-xs leading-relaxed text-ivory/40">{t.compare.note}</p>
+        <p className="max-w-md text-xs leading-relaxed text-ivory/55">{t.compare.note}</p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <button
             type="button"

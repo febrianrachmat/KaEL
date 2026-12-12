@@ -32,11 +32,11 @@ export function CreditsView() {
                 </dd>
                 <dt className="sr-only">{t.credits.source}</dt>
                 <dd>
-                  <a href={c.source} target="_blank" rel="noopener noreferrer" className="text-ivory/45 hover:text-gold hover:underline">
+                  <a href={c.source} target="_blank" rel="noopener noreferrer" className="text-ivory/55 hover:text-gold hover:underline">
                     Wikimedia Commons
                   </a>
                 </dd>
-                {c.note && <dd className="text-ivory/35">{c.note}</dd>}
+                {c.note && <dd className="text-ivory/55">{c.note}</dd>}
               </dl>
             </li>
           ))}

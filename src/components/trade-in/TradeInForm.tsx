@@ -77,7 +77,7 @@ export function TradeInForm() {
     else window.location.href = url;
   };
 
-  const optional = <span className="ml-1.5 normal-case tracking-normal text-ivory/30">({t.tradeIn.optional})</span>;
+  const optional = <span className="ml-1.5 normal-case tracking-normal text-ivory/55">({t.tradeIn.optional})</span>;
 
   return (
     <form noValidate onSubmit={onSubmit} className="border border-line bg-graphite/40 p-6 sm:p-10">
@@ -192,7 +192,7 @@ export function TradeInForm() {
         <WhatsAppIcon className="size-5" />
         {t.tradeIn.submit}
       </Button>
-      <p className="mt-5 text-xs leading-relaxed text-ivory/40">
+      <p className="mt-5 text-xs leading-relaxed text-ivory/55">
         {t.tradeIn.privacy} {t.tradeIn.disclaimer}
       </p>
     </form>

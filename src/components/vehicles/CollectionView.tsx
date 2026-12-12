@@ -75,7 +75,7 @@ export function CollectionView() {
       />
 
       {results.length > 0 ? (
-        <VehicleGrid vehicles={results} priorityCount={3} />
+        <VehicleGrid vehicles={results} priorityCount={3} headingLevel="h2" />
       ) : (
         <motion.div
           initial={{ opacity: 0, y: 16 }}

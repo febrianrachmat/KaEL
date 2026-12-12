@@ -119,12 +119,8 @@ export function HeroSection() {
       >
         <motion.div style={{ x: carX, y: carY }} className="relative h-full w-full max-w-[1040px]">
           <motion.div
-            initial={{ opacity: 0, x: "9%", filter: "brightness(0.2) blur(6px)" }}
-            animate={
-              revealed
-                ? { opacity: 1, x: "0%", filter: "brightness(1) blur(0px)" }
-                : { opacity: 0, x: "9%", filter: "brightness(0.2) blur(6px)" }
-            }
+            initial={{ opacity: 0, x: "9%" }}
+            animate={revealed ? { opacity: 1, x: "0%" } : { opacity: 0, x: "9%" }}
             transition={{ duration: 1.8, delay: 0.25, ease: EASE }}
             className="relative h-full w-full"
           >
@@ -143,7 +139,7 @@ export function HeroSection() {
               alt={t.hero.carAlt}
               fill
               priority
-              sizes="(min-width: 1280px) 1040px, 100vw"
+              sizes={car.sizes}
               className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
             />
 
@@ -153,8 +149,8 @@ export function HeroSection() {
                 aria-hidden
                 className="hero-sheen absolute inset-0 mix-blend-soft-light"
                 style={{
-                  WebkitMaskImage: `url(${car.src})`,
-                  maskImage: `url(${car.src})`,
+                  WebkitMaskImage: `url(${car.mask})`,
+                  maskImage: `url(${car.mask})`,
                 }}
               />
             )}
@@ -179,7 +175,7 @@ export function HeroSection() {
 
           <motion.p
             {...appear(0.6)}
-            className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-ivory/40 lg:block"
+            className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-ivory/55 lg:block"
           >
             {t.hero.mascot}
           </motion.p>
@@ -190,7 +186,7 @@ export function HeroSection() {
       <a
         href="#film"
         aria-label={t.hero.scroll}
-        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.6rem] font-semibold uppercase tracking-[0.35em] text-ivory/45 transition-colors hover:text-gold lg:flex"
+        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.6rem] font-semibold uppercase tracking-[0.35em] text-ivory/55 transition-colors hover:text-gold lg:flex"
       >
         {t.hero.scroll}
         <span className="relative block h-10 w-px overflow-hidden bg-ivory/15">

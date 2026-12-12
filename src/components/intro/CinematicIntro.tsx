@@ -144,8 +144,10 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
     <div className="absolute inset-0 flex items-center justify-center">
       <div className="relative aspect-[2400/1326] w-[min(92vw,1100px)] -translate-y-[6vh]">
         <motion.div
-          initial={{ opacity: 0, scale: 1.08, filter: "brightness(0)" }}
-          animate={started ? { opacity: 1, scale: 1, filter: "brightness(1)" } : {}}
+          // No opacity fade: the photo is painted (in darkness) from the first frame,
+          // so browsers count it as the page's main image right away.
+          initial={{ scale: 1.08, filter: "brightness(0)" }}
+          animate={started ? { scale: 1, filter: "brightness(1)" } : {}}
           transition={{ duration: 2.6, delay: 1.0, ease: EASE }}
           className="absolute inset-0"
         >
@@ -154,7 +156,7 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
             alt=""
             fill
             priority
-            sizes="(min-width: 1200px) 1100px, 92vw"
+            sizes={car.sizes}
             onLoad={onLoad}
             className="object-contain"
           />
@@ -165,7 +167,7 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
             animate={started ? { backgroundPosition: "-60% 0" } : {}}
             transition={{ duration: 2.4, delay: 1.3, ease: EASE }}
             className="absolute inset-0 mix-blend-soft-light [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [background-size:250%_100%] [background-repeat:no-repeat] bg-[linear-gradient(105deg,transparent_35%,rgba(255,250,240,0.95)_48%,transparent_61%)]"
-            style={{ WebkitMaskImage: `url(${car.src})`, maskImage: `url(${car.src})` }}
+            style={{ WebkitMaskImage: `url(${car.mask})`, maskImage: `url(${car.mask})` }}
           />
         </motion.div>
 

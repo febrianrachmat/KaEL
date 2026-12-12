@@ -85,7 +85,7 @@ export function VehicleGallery({ images, alt, demo }: Props) {
       </div>
 
       {credit && (
-        <p className="mt-2 text-right text-[0.68rem] leading-relaxed text-ivory/40">
+        <p className="mt-2 text-right text-[0.68rem] leading-relaxed text-ivory/55">
           {t.detail.photo}:{" "}
           <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-gold hover:underline">
             {credit.author}

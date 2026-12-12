@@ -39,7 +39,7 @@ export function CategorySection() {
                       <span className="font-sans text-[0.62rem] font-semibold tracking-[0.3em] text-gold/80">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/35">
+                      <span className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">
                         {t.categories.count(count)}
                       </span>
                     </div>
@@ -55,7 +55,7 @@ export function CategorySection() {
                     <h3 className="font-display text-[1.7rem] leading-tight text-ivory transition-colors duration-500 group-hover/cat:text-gold-soft">
                       {t.categoryNames[c.id]}
                     </h3>
-                    <p className="mt-2 text-sm text-ivory/50">{t.categoryTaglines[c.id]}</p>
+                    <p className="mt-2 text-sm text-ivory/55">{t.categoryTaglines[c.id]}</p>
                     <span className="mt-6 inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-ivory/60 transition-colors group-hover/cat:text-gold">
                       {t.categories.browse}
                       <ArrowUpRight className="size-3.5 transition-transform duration-500 group-hover/cat:-translate-y-0.5 group-hover/cat:translate-x-0.5" strokeWidth={1.5} />

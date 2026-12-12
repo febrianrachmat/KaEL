@@ -87,7 +87,7 @@ export function CompareTray() {
                       <Link
                         href="/collection"
                         aria-label={t.compare.addAnother}
-                        className="flex h-10 w-16 items-center justify-center border border-dashed border-ivory/20 text-ivory/35 transition-colors hover:border-gold hover:text-gold"
+                        className="flex h-10 w-16 items-center justify-center border border-dashed border-ivory/20 text-ivory/55 transition-colors hover:border-gold hover:text-gold"
                       >
                         <Plus aria-hidden className="size-4" strokeWidth={1.5} />
                       </Link>
@@ -126,7 +126,7 @@ export function CompareTray() {
             <button
               type="button"
               onClick={clearCompare}
-              className="hidden shrink-0 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ivory/50 transition-colors hover:text-gold sm:inline"
+              className="hidden shrink-0 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ivory/55 transition-colors hover:text-gold sm:inline"
             >
               {t.compare.clear}
             </button>

@@ -72,7 +72,7 @@ export function VehicleFilters({ filters, onChange, onReset, resultCount, years 
           <label htmlFor={`${id}-q`} className="sr-only">
             {t.collection.search}
           </label>
-          <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ivory/40" strokeWidth={1.5} />
+          <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ivory/55" strokeWidth={1.5} />
           <input
             id={`${id}-q`}
             type="search"
@@ -87,7 +87,7 @@ export function VehicleFilters({ filters, onChange, onReset, resultCount, years 
               type="button"
               onClick={() => onChange({ query: "" })}
               aria-label={t.vehicle.close}
-              className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center text-ivory/50 hover:text-gold"
+              className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center text-ivory/55 hover:text-gold"
             >
               <X className="size-4" strokeWidth={1.5} />
             </button>
@@ -244,7 +244,7 @@ export function VehicleFilters({ filters, onChange, onReset, resultCount, years 
                 </div>
               </div>
               {hasPriceRange && (
-                <p className="text-xs italic text-ivory/45 sm:col-span-2 lg:col-span-4">{t.collection.priceNote}</p>
+                <p className="text-xs italic text-ivory/55 sm:col-span-2 lg:col-span-4">{t.collection.priceNote}</p>
               )}
             </div>
           </motion.div>
@@ -253,7 +253,7 @@ export function VehicleFilters({ filters, onChange, onReset, resultCount, years 
 
       {/* Result bar */}
       <div className="flex items-center justify-between border-b border-line pb-4">
-        <p aria-live="polite" className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ivory/50">
+        <p aria-live="polite" className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">
           {t.collection.results(resultCount)}
         </p>
         {active > 0 && (

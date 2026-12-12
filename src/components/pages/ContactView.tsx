@@ -89,8 +89,8 @@ export function ContactView() {
             const body = (
               <>
                 <Icon aria-hidden className="size-5 text-gold" strokeWidth={1.5} />
-                <p className="mt-6 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/45">{label}</p>
-                <p className={placeholder ? "mt-2 text-lg italic text-ivory/45" : "mt-2 text-lg text-ivory"}>{value}</p>
+                <p className="mt-6 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">{label}</p>
+                <p className={placeholder ? "mt-2 text-lg italic text-ivory/55" : "mt-2 text-lg text-ivory"}>{value}</p>
                 {href && action && (
                   <span className="mt-6 inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/60 transition-colors group-hover/ch:text-gold">
                     {action}

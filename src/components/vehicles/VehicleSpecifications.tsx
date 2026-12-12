@@ -20,7 +20,7 @@ export function VehicleSpecifications({ vehicle }: { vehicle: Vehicle }) {
     <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3">
       {rows.map(({ icon: Icon, label, value }) => (
         <div key={label} className="bg-obsidian p-5">
-          <dt className="flex items-center gap-2 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/45">
+          <dt className="flex items-center gap-2 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">
             <Icon aria-hidden className="size-3.5 text-gold" strokeWidth={1.5} />
             {label}
           </dt>

@@ -14,7 +14,7 @@ export function StatusBadge({
     <span
       className={cn(
         "inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.24em]",
-        status === "available" ? "text-ivory/80" : "text-ivory/40",
+        status === "available" ? "text-ivory/80" : "text-ivory/55",
         className,
       )}
     >

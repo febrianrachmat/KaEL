@@ -67,7 +67,7 @@ function Options({ path }: { path: string | null }) {
           onClick={(e) => onClick(e, code, href)}
           className={cn(
             "uppercase transition-colors duration-300",
-            active ? "text-gold" : "text-ivory/50 hover:text-ivory",
+            active ? "text-gold" : "text-ivory/55 hover:text-ivory",
           )}
         >
           {code}

@@ -134,7 +134,7 @@ function Dialog({ vehicle, onClose }: { vehicle: Vehicle; onClose: () => void })
           </div>
           <h2 id={titleId} className="mt-2 font-display text-4xl leading-tight text-ivory">
             {vehicle.model}
-            {vehicle.variant && <span className="block text-xl text-ivory/50">{vehicle.variant}</span>}
+            {vehicle.variant && <span className="block text-xl text-ivory/55">{vehicle.variant}</span>}
           </h2>
 
           <div className="mt-5 flex items-center justify-between gap-4">
@@ -147,7 +147,7 @@ function Dialog({ vehicle, onClose }: { vehicle: Vehicle; onClose: () => void })
           <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-6">
             {specs.map((s) => (
               <div key={s.label}>
-                <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/40">{s.label}</dt>
+                <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/55">{s.label}</dt>
                 <dd className="mt-1 text-sm text-ivory">{s.value}</dd>
               </div>
             ))}

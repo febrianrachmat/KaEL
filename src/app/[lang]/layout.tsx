@@ -21,7 +21,7 @@ import "../globals.css";
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  // Variable font: one file per style covers every weight used (400 text, 500 wordmark).
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -29,7 +29,7 @@ const cormorant = Cormorant_Garamond({
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  // Variable font: a single file for 400–600.
   display: "swap",
 });
 

@@ -173,6 +173,10 @@ of an AE86 Corolla Levin: `story-ae86-interior.webp` and `about-ae86-detail.webp
 The only remaining illustration is `teaser-poster.svg` (video poster), generated
 by `scripts/generate-placeholders.mjs`.
 
+Number plates in the vehicle photos are blurred. When adding a photo with a
+readable plate, blur it before publishing (and mention the change in the
+credits, as CC BY-SA requires).
+
 ### Teaser video
 
 1. Add an MP4 to `public/videos/` (H.264, 1080p, 8–20 s, no audio, under 8 MB).

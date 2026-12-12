@@ -66,7 +66,7 @@ export function VehicleCard({ vehicle, onQuickView, priority, headingLevel: H = 
               <Link href={href} className="transition-colors duration-300 hover:text-gold-soft">
                 {vehicle.model}
                 {vehicle.variant && (
-                  <span className="ml-2 text-lg text-ivory/45">{vehicle.variant}</span>
+                  <span className="ml-2 text-lg text-ivory/55">{vehicle.variant}</span>
                 )}
               </Link>
             </H>
@@ -98,7 +98,7 @@ export function VehicleCard({ vehicle, onQuickView, priority, headingLevel: H = 
               className={cn(
                 "font-display text-2xl leading-none",
                 vehicle.price === null ? "italic text-ivory/70" : "text-ivory",
-                sold && "text-ivory/40 line-through decoration-1",
+                sold && "text-ivory/55 line-through decoration-1",
               )}
             >
               {text.price}

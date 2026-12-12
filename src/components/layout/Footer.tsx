@@ -25,7 +25,7 @@ export function Footer() {
           <p className="mt-6 font-display text-3xl italic text-ivory/80">
             {siteConfig.tagline}
           </p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ivory/45">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ivory/55">
             {siteConfig.positioning}
           </p>
         </div>
@@ -107,7 +107,7 @@ export function Footer() {
                   <span>{contact.address}</span>
                 )
               ) : (
-                <span className="italic text-ivory/40">{t.footer.addressPlaceholder}</span>
+                <span className="italic text-ivory/55">{t.footer.addressPlaceholder}</span>
               )}
             </li>
             <li className="flex gap-3">
@@ -115,20 +115,20 @@ export function Footer() {
               {contact.businessHours ? (
                 <span>{contact.businessHours[locale]}</span>
               ) : (
-                <span className="italic text-ivory/40">{t.footer.hoursPlaceholder}</span>
+                <span className="italic text-ivory/55">{t.footer.hoursPlaceholder}</span>
               )}
             </li>
           </ul>
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-3 border-t border-line py-8 text-xs text-ivory/40 md:flex-row md:items-center md:justify-between">
+      <Container className="flex flex-col gap-3 border-t border-line py-8 text-xs text-ivory/55 md:flex-row md:items-center md:justify-between">
         <p>
           © {year} {siteConfig.name}. {t.footer.rights}
         </p>
         <p className="max-w-xl md:text-right">
           {t.footer.demoNote}{" "}
-          <Link href="/credits" className="text-ivory/60 underline-offset-2 hover:text-gold hover:underline">
+          <Link href="/credits" className="text-ivory/70 underline underline-offset-2 hover:text-gold">
             {t.footer.credits}
           </Link>
         </p>
