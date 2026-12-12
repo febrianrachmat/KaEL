@@ -188,41 +188,39 @@ reduced motion or data saver see the poster instead.
 
 ### Hero photo (Toyota AE86)
 
-The homepage hero and the intro use a real photo of a black Toyota AE86
-Sprinter Trueno GT-APEX: `public/images/ae86-trueno-gt-apex.webp`
-(2400 × 1303, transparent background). The background was removed, the
-windows were darkened, the number plate was blurred and the photo was graded
-darker and slightly warmer to sit in the dark studio.
+The homepage hero and the intro use a real photo of a white-and-black Toyota
+AE86 Sprinter Trueno on a gravel road: `public/images/ae86-trueno-road-dusk.webp`
+(2400 × 1350). It was cropped to 16:9, darkened and warmed to a dusk look, and
+the number plate was blurred.
 
-Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Sprinter_Trueno_3door_GT_APEX_(No.67)_(23101509432).jpg),
+Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toyota_Sprinter_Trueno_AE86_3_door_%22Initial_D_replica%22.jpg),
 released as **CC0 (public domain)**, so it can be used commercially without
 attribution.
 
-The white-and-black Trueno (`ae86-trueno.webp`) is still used on the link
-preview card, where it reads better on a dark background.
+The cut-out Trueno (`ae86-trueno.webp`) is still used on the link preview card.
 
 To use your own photo:
 
-1. Cut the car out (transparent PNG/WebP), 3/4 front view. About 2400 px wide.
+1. A landscape photo (16:9) with the car near the middle, about 2400 px wide.
+   Darken it so the white text in front stays readable.
 2. Save it in `public/images/` under a new file name (so caches pick it up) and
    update `media.heroCar` in `src/config/site.ts` (`src`, `width`, `height`,
-   `mask`). The word behind the car is `media.heroCar.word`.
-3. Regenerate the mask: the same photo resized to 1000 px wide, white, keeping
-   only the alpha channel.
-4. The amber indicator glow in the intro is placed for the current photo.
-   Adjust `LIGHTS` in `src/components/intro/CinematicIntro.tsx`
-   (percent positions inside the image) or remove the entries.
+   and `focus`: where the car sits in the photo, kept in frame on small
+   screens). The word in front of the photo is `media.heroCar.word`.
+3. The light glow in the intro is placed for the current photo. Adjust
+   `LIGHTS` in `src/components/intro/CinematicIntro.tsx` (percent positions
+   inside the image) or remove the entries.
 
 ## How the experience works
 
 - **Intro.** Runs once per browser session (`sessionStorage`). In darkness the
-  AE86's amber indicators blink on, a studio light reveals the car, then the
+  AE86's lights blink on, the photo rises out of the dark, then the
   wordmark and tagline appear. It can be skipped by button or Escape, is disabled for reduced motion, and
   is skipped automatically if the page is slow to load.
-- **Hero.** A still photo of the AE86 in a dark studio with a warm light
-  behind it, the word "Trueno" set large behind the car, four facts about the
-  AE86 on either side (under the car on mobile), and the headline with the two
-  actions underneath. The car does not move; only the text fades in.
+- **Hero.** A still photo of the AE86 on the road fills the screen, with the
+  word "Trueno" set large in front of it, four facts about the AE86 on either
+  side (under the photo on mobile), and the headline with the two actions
+  underneath. The photo does not move; only the text fades in.
 - **Link previews.** Every page shares with a 1200×630 image: a branded AE86
   card for the site (`src/app/[lang]/opengraph-image.tsx`) and, for each car, its
   cover photo with name, year, mileage, gearbox and price or "Sold"

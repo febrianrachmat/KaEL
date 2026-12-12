@@ -23,8 +23,8 @@ const car = siteConfig.media.heroCar;
 /**
  * Fullscreen opening sequence, shown once per browser session on the homepage.
  *
- * In complete darkness the AE86's amber indicators blink awake, a studio
- * light sweeps across and reveals the car, then the wordmark and tagline
+ * In complete darkness the AE86's lights blink awake, the photo rises out of
+ * the dark, then the wordmark and tagline
  * arrive. Skippable at any time (button or Escape). Disabled for reduced motion.
  */
 export function CinematicIntro() {
@@ -138,12 +138,12 @@ function IntroSequence() {
   );
 }
 
-/** The reveal itself: parking lights, light sweep, car. */
+/** The reveal itself: the lights blink awake, then the photo rises out of the dark. */
 function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
       <div
-        className="relative w-[min(92vw,1100px)] -translate-y-[6vh]"
+        className="relative w-[min(100vw,1400px)] -translate-y-[4vh]"
         style={{ aspectRatio: `${car.width} / ${car.height}` }}
       >
         <motion.div
@@ -152,29 +152,12 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
           initial={{ scale: 1.08, filter: "brightness(0)" }}
           animate={started ? { scale: 1, filter: "brightness(1)" } : {}}
           transition={{ duration: 1.6, delay: 0.4, ease: EASE }}
-          className="absolute inset-0"
+          className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_55%,black_35%,transparent_72%)]"
         >
-          <Image
-            src={car.src}
-            alt=""
-            fill
-            priority
-            sizes={car.sizes}
-            onLoad={onLoad}
-            className="object-contain"
-          />
-          {/* Studio light passing over the paintwork */}
-          <motion.div
-            aria-hidden
-            initial={{ backgroundPosition: "160% 0" }}
-            animate={started ? { backgroundPosition: "-60% 0" } : {}}
-            transition={{ duration: 1.5, delay: 0.6, ease: EASE }}
-            className="absolute inset-0 mix-blend-soft-light [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [background-size:250%_100%] [background-repeat:no-repeat] bg-[linear-gradient(105deg,transparent_35%,rgba(255,250,240,0.95)_48%,transparent_61%)]"
-            style={{ WebkitMaskImage: `url(${car.mask})`, maskImage: `url(${car.mask})` }}
-          />
+          <Image src={car.src} alt="" fill priority sizes={car.sizes} onLoad={onLoad} className="object-cover" />
         </motion.div>
 
-        {/* Amber parking lights blink awake in the dark */}
+        {/* Headlights and fog lights blink awake in the dark */}
         {LIGHTS.map((l, i) => (
           <motion.span
             key={i}
@@ -187,22 +170,15 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
           />
         ))}
       </div>
-
-      {/* Light falloff on the floor */}
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0 }}
-        animate={started ? { opacity: 1 } : {}}
-        transition={{ duration: 1.5, delay: 0.6, ease: EASE }}
-        className="absolute inset-x-[10%] top-[60%] h-[22%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(184,154,104,0.18)_0%,transparent_70%)] blur-2xl"
-      />
     </div>
   );
 }
 
-/** Positions of the front indicators in the photo, as % of the image box. */
+/** Positions of the car's lights in the photo, as % of the image box. */
 const LIGHTS = [
-  { x: 69.4, y: 75.3, size: 9 },
-  { x: 56.1, y: 64.7, size: 7 },
-  { x: 96.3, y: 62.0, size: 7 },
+  { x: 56.5, y: 56.3, size: 6 },
+  { x: 73.6, y: 54.4, size: 5 },
+  { x: 58.9, y: 70.9, size: 4 },
+  { x: 73.4, y: 68.5, size: 3.5 },
+  { x: 52.3, y: 59.1, size: 3.5 },
 ];

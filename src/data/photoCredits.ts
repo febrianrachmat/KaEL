@@ -27,11 +27,11 @@ export const photoCredits: Record<string, PhotoCredit> = {
     "source": "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Corolla_Levin_3door_1600GTV_(No.39)_(22101611254).jpg",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
-  "/images/ae86-trueno-gt-apex.webp": {
-    "author": "先従隗始",
+  "/images/ae86-trueno-road-dusk.webp": {
+    "author": "SprinterTrueno1985",
     "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Sprinter_Trueno_3door_GT_APEX_(No.67)_(23101509432).jpg",
-    "note": "background removed, windows darkened, number plate blurred",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Sprinter_Trueno_AE86_3_door_%22Initial_D_replica%22.jpg",
+    "note": "cropped, darkened, number plate blurred",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   "/images/ae86-trueno.webp": {

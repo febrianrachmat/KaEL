@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { motion } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { useDictionary } from "@/i18n/locale-store";
@@ -11,28 +10,16 @@ import { cn } from "@/components/ui/cn";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const car = siteConfig.media.heroCar;
-const ratio = car.width / car.height;
-
-/**
- * Sizes shared by the giant word and the car, so the car always overlaps the
- * lower half of the word. The word also shrinks on short screens (laptops with
- * display scaling), and the car never gets smaller than 26rem wide: on a very
- * short screen the hero grows a little past the fold instead.
- *  --word: font size of the word behind the car
- *  --overlap: how far down the word the car starts (share of the font size)
- *  --car:  car width, capped by the screen width and the height left over
- */
-const stageVars = {
-  "--word": "clamp(5.5rem, min(29vw, 32svh), 21rem)",
-  "--car": `min(94vw, 64rem, max(26rem, calc((100svh - 21.5rem - var(--word) * var(--overlap)) * ${ratio.toFixed(3)})))`,
-} as CSSProperties;
 
 type Spec = { label: string; value: string; detail: string };
 
 /**
- * Homepage hero: the AE86 standing still in a dark studio, its name set large
- * behind it, a few facts on either side, and the headline with the two actions
- * underneath. Only the text fades in; the car itself does not move.
+ * Homepage hero: a still photo of the AE86 on the road, the word "Trueno" set
+ * large in front of it, a few facts on either side, and the headline with the
+ * two actions underneath. Only the text fades in; the photo does not move.
+ *
+ * Desktop: the photo fills the screen above the headline and fades into it. Mobile and tablet: the photo is a wide
+ * band at the top (so the whole car stays in frame) and the rest follows below.
  */
 export function HeroSection() {
   const t = useDictionary();
@@ -51,62 +38,46 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-obsidian pt-[var(--nav-height)]"
+      className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-obsidian lg:min-h-[max(100svh,46rem)]"
     >
-      <Backdrop />
+      {/* Photo, with the word in front of it */}
+      <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-[11.5rem] lg:aspect-auto">
+        <Image
+          src={car.src}
+          alt={t.hero.carAlt}
+          fill
+          priority
+          sizes={car.sizes}
+          className="-z-10 object-cover"
+          style={{ objectPosition: car.focus }}
+        />
+        <Shade />
 
-      {/* Stage: the word and the car share one grid cell so they overlap */}
-      <div style={stageVars} className="relative grid flex-1 place-items-center pt-4 [--overlap:0.7] sm:pt-6 sm:[--overlap:0.56]">
-        <div className="col-start-1 row-start-1 flex flex-col items-center self-start">
-          <motion.p {...appear(0.05)} className="eyebrow px-5 text-center max-sm:text-[0.6rem] max-sm:tracking-[0.22em]">
-            {t.hero.mascot}
-          </motion.p>
-          <motion.p
-            {...appear(0.15)}
-            aria-hidden
-            className="select-none bg-gradient-to-b from-ivory/70 via-ivory/35 to-ivory/[0.04] bg-clip-text font-display text-[length:var(--word)] font-medium leading-[0.86] tracking-[-0.025em] text-transparent"
-          >
-            {car.word}
-          </motion.p>
-        </div>
-
-        <div
-          className="relative col-start-1 row-start-1 self-start"
-          style={{
-            width: "var(--car)",
-            aspectRatio: `${car.width} / ${car.height}`,
-            marginTop: "calc(1.75rem + var(--word) * var(--overlap))",
-          }}
+        <motion.p
+          {...appear(0.05)}
+          className="eyebrow absolute inset-x-0 top-[calc(var(--nav-height)+0.75rem)] px-5 text-center max-sm:text-[0.6rem] max-sm:tracking-[0.22em] lg:top-[calc(var(--nav-height)+2rem)]"
         >
-          {/* Floor: a warm pool of light and a soft contact shadow */}
-          <div
-            aria-hidden
-            className="absolute -inset-x-[8%] bottom-[-10%] h-[34%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(184,154,104,0.22),transparent)] blur-2xl"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-x-[4%] bottom-[-3%] h-[22%] -rotate-[8deg] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.9),rgba(0,0,0,0.45)_55%,transparent)] blur-md"
-          />
-          <Image
-            src={car.src}
-            alt={t.hero.carAlt}
-            fill
-            priority
-            sizes={car.sizes}
-            className="object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.6)]"
-          />
-        </div>
+          {t.hero.mascot}
+        </motion.p>
 
-        {/* Facts beside the car (desktop) */}
-        <SpecColumn specs={specs.slice(0, 2)} side="left" label={t.hero.specsLabel} delay={0.45} revealed={revealed} />
-        <SpecColumn specs={specs.slice(2)} side="right" label={t.hero.specsLabel} delay={0.55} revealed={revealed} />
+        <motion.p
+          {...appear(0.15)}
+          aria-hidden
+          className="absolute inset-x-0 top-[47%] -translate-y-1/2 select-none text-center font-display text-[clamp(6rem,30vw,9rem)] font-medium leading-none tracking-[-0.025em] text-ivory/50 [text-shadow:0_8px_40px_rgba(0,0,0,0.35)] sm:text-[clamp(6rem,26vw,14rem)] lg:top-[45%] lg:text-[clamp(8rem,min(24vw,36svh),22rem)]"
+        >
+          {car.word}
+        </motion.p>
       </div>
 
-      {/* Facts under the car (mobile and tablet) */}
+      {/* Facts beside the car (desktop) */}
+      <SpecColumn specs={specs.slice(0, 2)} side="left" label={t.hero.specsLabel} delay={0.45} revealed={revealed} />
+      <SpecColumn specs={specs.slice(2)} side="right" label={t.hero.specsLabel} delay={0.55} revealed={revealed} />
+
+      {/* Facts under the photo (mobile and tablet) */}
       <motion.dl
         {...appear(0.35)}
         aria-label={t.hero.specsLabel}
-        className="relative mx-auto mt-6 grid w-full max-w-xl grid-cols-2 gap-x-6 gap-y-5 px-5 sm:px-8 lg:hidden"
+        className="relative mx-auto mt-4 grid w-full max-w-xl grid-cols-2 gap-x-6 gap-y-5 px-5 sm:px-8 lg:hidden"
       >
         {specs.map((s) => (
           <SpecItem key={s.label} spec={s} />
@@ -114,7 +85,7 @@ export function HeroSection() {
       </motion.dl>
 
       {/* Headline and actions */}
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-10 pt-10 text-center sm:px-8 lg:pb-8 lg:pt-3">
+      <div className="relative z-10 mx-auto mt-auto flex w-full max-w-3xl flex-col items-center px-5 pb-10 pt-10 text-center sm:px-8 lg:pb-9 lg:pt-4">
         <motion.h1
           {...appear(0.25)}
           id="hero-title"
@@ -122,7 +93,10 @@ export function HeroSection() {
         >
           {t.headlines.hero}
         </motion.h1>
-        <motion.p {...appear(0.35)} className="mt-4 max-w-md text-sm leading-relaxed text-ivory/65 sm:text-[0.95rem] lg:max-w-none">
+        <motion.p
+          {...appear(0.35)}
+          className="mt-4 max-w-md text-sm leading-relaxed text-ivory/70 sm:text-[0.95rem] lg:max-w-none"
+        >
           {t.hero.support}
         </motion.p>
         <motion.div {...appear(0.45)} className="mt-6 flex flex-wrap justify-center gap-3">
@@ -138,19 +112,17 @@ export function HeroSection() {
   );
 }
 
-/** Dark studio with a warm light behind the car. Static: no animation. */
-function Backdrop() {
+/** Darkens the photo where text sits: under the navbar, at the sides and at the bottom. */
+function Shade() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_42%,#261f16_0%,#14120f_48%,#090a0b_100%)]" />
-      {/* Warm glow behind the roofline */}
-      <div className="absolute left-1/2 top-[44%] h-[58%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(196,160,104,0.42),rgba(132,92,44,0.18)_55%,transparent)] blur-2xl" />
-      {/* Haze coming in from the sides */}
-      <div className="absolute -left-[12%] top-[30%] h-[55%] w-[45%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(184,154,104,0.14),transparent)] blur-3xl" />
-      <div className="absolute -right-[12%] top-[20%] h-[60%] w-[45%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(184,154,104,0.12),transparent)] blur-3xl" />
-      {/* Floor fades back to black */}
-      <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-b from-transparent via-[#0c0b0a]/80 to-obsidian" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.55)_100%)]" />
+      <div className="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-obsidian/80 to-transparent" />
+      <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(9,10,11,0.8)_0%,rgba(9,10,11,0.2)_20%,transparent_34%,transparent_66%,rgba(9,10,11,0.2)_80%,rgba(9,10,11,0.8)_100%)] lg:block" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,transparent_50%,rgba(0,0,0,0.35)_100%)]" />
+      {/* A warm cast so the photo sits in the brand palette */}
+      <div className="absolute inset-0 bg-[#4a3418]/20 mix-blend-multiply" />
+      {/* Last, so the photo always ends in the exact page colour */}
+      <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent" />
     </div>
   );
 }
@@ -175,8 +147,8 @@ function SpecColumn({
       transition={{ duration: 1.1, delay, ease: EASE }}
       aria-label={label}
       className={cn(
-        "col-start-1 row-start-1 hidden flex-col gap-9 self-end pb-4 lg:flex",
-        side === "left" ? "justify-self-start pl-10 xl:pl-14" : "justify-self-end pr-10 text-right xl:pr-14",
+        "absolute top-[48%] z-10 hidden -translate-y-1/2 flex-col gap-9 lg:flex",
+        side === "left" ? "left-10 xl:left-14" : "right-10 text-right xl:right-14",
       )}
     >
       {specs.map((s) => (
@@ -191,7 +163,7 @@ function SpecItem({ spec, align = "left" }: { spec: Spec; align?: "left" | "righ
     <div>
       <dt
         className={cn(
-          "font-display text-[1.4rem] leading-none text-ivory after:mt-3 lg:text-[1.65rem] after:block after:h-px after:w-14 after:bg-gold/70 xl:text-[1.9rem]",
+          "font-display text-[1.4rem] leading-none text-ivory after:mt-3 after:block after:h-px after:w-14 after:bg-gold/70 lg:text-[1.65rem] xl:text-[1.9rem]",
           align === "right" && "after:ml-auto",
         )}
       >
@@ -199,7 +171,7 @@ function SpecItem({ spec, align = "left" }: { spec: Spec; align?: "left" | "righ
       </dt>
       <dd className="mt-3 text-sm leading-snug text-ivory/80">
         {spec.value}
-        <span className="block text-ivory/55">{spec.detail}</span>
+        <span className="block text-ivory/60">{spec.detail}</span>
       </dd>
     </div>
   );
