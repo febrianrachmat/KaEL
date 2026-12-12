@@ -327,6 +327,46 @@ const en = {
       outro: "I will send photos of the car in this chat.",
     },
   },
+  seo: {
+    home: {
+      title: "KaEL Motors · Every Car Has a Story.",
+      description:
+        "From everyday drives to timeless classics. A premium multi-segment showroom for daily cars, classics, sports and luxury automobiles. Inquiries on WhatsApp.",
+    },
+    collection: {
+      title: "Collection",
+      description: "Discover vehicles selected for every kind of journey, from daily cars to classics and luxury automobiles.",
+    },
+    about: {
+      title: "About",
+      description: "KaEL Motors is a multi-segment showroom for people who love cars, from reliable daily drivers to classics.",
+    },
+    contact: {
+      title: "Contact",
+      description: "Talk to KaEL Motors directly on WhatsApp, by phone or on Instagram.",
+    },
+    credits: {
+      title: "Photo credits",
+      description: "Sources and licences of the photos used on the KaEL Motors website.",
+    },
+    compare: {
+      title: "Compare cars",
+      description: "Compare two or three KaEL Motors cars side by side.",
+    },
+    tradeIn: {
+      title: "Trade-in",
+      description: "Trade in your current car toward your next one at KaEL Motors. Tell us about it and continue on WhatsApp.",
+    },
+    car: (name: string, price: string, description: string) => `${name} · ${price}. ${description}`,
+    ogAlt: "KaEL Motors. Every Car Has a Story.",
+    ogStrap: "CURATED USED CARS · WHATSAPP INQUIRIES",
+  },
+  notFound: {
+    title: "Page not found",
+    headline: "This road ends here.",
+    body: "The page you are looking for does not exist, or the car has moved on.",
+    cta: "Explore the collection",
+  },
   common: {
     backToTop: "Back to top",
     skipToContent: "Skip to content",
@@ -643,6 +683,46 @@ const id: Dictionary = {
       name: "Nama",
       outro: "Foto mobil akan saya kirim di chat ini.",
     },
+  },
+  seo: {
+    home: {
+      title: "KaEL Motors · Showroom Mobil Bekas Pilihan",
+      description:
+        "Dari mobil harian hingga klasik abadi. Showroom mobil bekas multi-segmen: mobil harian, MPV & SUV, sedan, mobil sport, klasik, dan mewah. Tanya langsung via WhatsApp.",
+    },
+    collection: {
+      title: "Koleksi Mobil Bekas",
+      description: "Temukan mobil bekas pilihan untuk setiap perjalanan, dari mobil harian hingga mobil klasik dan mewah.",
+    },
+    about: {
+      title: "Tentang Kami",
+      description: "KaEL Motors adalah showroom mobil multi-segmen untuk pecinta mobil, dari mobil harian yang andal hingga mobil klasik.",
+    },
+    contact: {
+      title: "Kontak",
+      description: "Hubungi KaEL Motors langsung melalui WhatsApp, telepon, atau Instagram.",
+    },
+    credits: {
+      title: "Kredit foto",
+      description: "Sumber dan lisensi foto yang digunakan di website KaEL Motors.",
+    },
+    compare: {
+      title: "Bandingkan mobil",
+      description: "Bandingkan dua atau tiga mobil KaEL Motors secara berdampingan.",
+    },
+    tradeIn: {
+      title: "Tukar Tambah Mobil",
+      description: "Tukar tambah mobil lama Anda dengan mobil berikutnya di KaEL Motors. Ceritakan mobil Anda dan lanjutkan via WhatsApp.",
+    },
+    car: (name: string, price: string, description: string) => `Jual ${name} bekas · ${price}. ${description}`,
+    ogAlt: "KaEL Motors. Every Car Has a Story.",
+    ogStrap: "MOBIL BEKAS PILIHAN · TANYA VIA WHATSAPP",
+  },
+  notFound: {
+    title: "Halaman tidak ditemukan",
+    headline: "Jalan ini berakhir di sini.",
+    body: "Halaman yang Anda cari tidak ada, atau mobilnya sudah melanjutkan perjalanan.",
+    cta: "Jelajahi koleksi",
   },
   common: {
     backToTop: "Kembali ke atas",

@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
-import { dictionaries } from "@/i18n/dictionary";
+import { dictionaries, type Locale } from "@/i18n/dictionary";
+import { localizePath } from "@/i18n/paths";
 import type { Vehicle } from "@/types/vehicle";
 import { vehicleDisplayName } from "./whatsapp";
 
@@ -12,7 +13,7 @@ const base = () => siteConfig.url.replace(/\/$/, "");
 const abs = (path: string) => `${base()}${path}`;
 const dealerId = () => `${base()}/#dealer`;
 
-export function dealerJsonLd() {
+export function dealerJsonLd(locale: Locale) {
   const { contact } = siteConfig;
   return {
     "@context": "https://schema.org",
@@ -20,10 +21,9 @@ export function dealerJsonLd() {
     "@id": dealerId(),
     name: siteConfig.name,
     slogan: siteConfig.tagline,
-    description: `${siteConfig.positioning} A multi-segment showroom for daily cars, classics, sports and luxury automobiles.`,
-    url: base(),
+    description: dictionaries[locale].seo.home.description,
+    url: abs(localizePath("/", locale)),
     logo: abs("/icon.svg"),
-    image: abs("/opengraph-image"),
     telephone: contact.phone,
     sameAs: [contact.instagramUrl],
     contactPoint: {
@@ -40,13 +40,14 @@ export function dealerJsonLd() {
   };
 }
 
-export function vehicleBreadcrumbJsonLd(vehicle: Vehicle) {
-  const t = dictionaries.en;
+export function vehicleBreadcrumbJsonLd(vehicle: Vehicle, locale: Locale) {
+  const t = dictionaries[locale];
+  const url = (path: string) => abs(localizePath(path, locale));
   const items = [
-    { name: t.detail.breadcrumbHome, url: base() },
-    { name: t.detail.breadcrumbCollection, url: abs("/collection") },
-    { name: t.categoryNames[vehicle.category], url: abs(`/collection?category=${vehicle.category}`) },
-    { name: vehicleDisplayName(vehicle), url: abs(`/cars/${vehicle.slug}`) },
+    { name: t.detail.breadcrumbHome, url: url("/") },
+    { name: t.detail.breadcrumbCollection, url: url("/collection") },
+    { name: t.categoryNames[vehicle.category], url: url(`/collection?category=${vehicle.category}`) },
+    { name: vehicleDisplayName(vehicle), url: url(`/cars/${vehicle.slug}`) },
   ];
   return {
     "@context": "https://schema.org",
@@ -66,16 +67,16 @@ const fuelType: Record<Vehicle["fuel"], string> = {
  * Car listing with its offer. Returns null for demo listings: they are not
  * real stock, so they must not appear in search results as cars for sale.
  */
-export function vehicleJsonLd(vehicle: Vehicle) {
+export function vehicleJsonLd(vehicle: Vehicle, locale: Locale) {
   if (vehicle.demo) return null;
-  const url = abs(`/cars/${vehicle.slug}`);
+  const url = abs(localizePath(`/cars/${vehicle.slug}`, locale));
   return {
     "@context": "https://schema.org",
     "@type": ["Car", "Product"],
     "@id": `${url}#vehicle`,
     name: vehicleDisplayName(vehicle),
     url,
-    description: vehicle.description.en,
+    description: vehicle.description[locale],
     image: vehicle.images.map(abs),
     brand: { "@type": "Brand", name: vehicle.brand },
     model: vehicle.variant ? `${vehicle.model} ${vehicle.variant}` : vehicle.model,
@@ -84,7 +85,7 @@ export function vehicleJsonLd(vehicle: Vehicle) {
     mileageFromOdometer: { "@type": "QuantitativeValue", value: vehicle.mileage, unitCode: "KMT" },
     vehicleTransmission: vehicle.transmission === "automatic" ? "AutomaticTransmission" : "ManualTransmission",
     fuelType: fuelType[vehicle.fuel],
-    color: vehicle.exteriorColor.en,
+    color: vehicle.exteriorColor[locale],
     itemCondition: "https://schema.org/UsedCondition",
     offers: {
       "@type": "Offer",

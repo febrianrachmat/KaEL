@@ -60,8 +60,27 @@ in WhatsApp to see the preview. WhatsApp caches previews per URL for a while.
 | `/trade-in` | Trade-in steps and a form that prepares a WhatsApp message. `?car=<slug>` preselects the car of interest |
 | `/credits` | Photographer, licence and source of every photo |
 
-The site is bilingual (English / Bahasa Indonesia). The toggle sits in the
-navigation and the choice is remembered. Headlines and the tagline stay in English.
+The site is bilingual (English / Bahasa Indonesia), and each language has its
+own URLs so both are indexed by search engines:
+
+| English | Bahasa Indonesia |
+|---|---|
+| `/` | `/id` |
+| `/collection` | `/id/collection` |
+| `/cars/<slug>` | `/id/cars/<slug>` |
+
+- Every page is pre-rendered in both languages with its own `<html lang>`,
+  title, description, canonical URL, `hreflang` alternates and link-preview
+  image. The sitemap lists both versions of every page.
+- All routes live under `src/app/[lang]`. English URLs have no prefix: a
+  rewrite in `next.config.ts` serves them from `/en/...` internally. Path
+  helpers are in `src/i18n/paths.ts`; use `@/components/ui/LocaleLink`
+  instead of `next/link` so links keep the visitor's language.
+- The EN | ID toggle links to the same page in the other language and keeps
+  filters and scroll position. The choice is remembered: a later visit to the
+  other language's URL switches back to it. A first visit to the homepage from
+  an Indonesian browser goes to `/id`. Search engines are never redirected.
+- Headlines and the tagline stay in English in both languages.
 
 ## Content customisation
 
@@ -193,9 +212,9 @@ To use your own photo:
   gentle parallax, gets a periodic light sweep across the paintwork (clipped to
   the car's shape), and rolls forward and fades as the page scrolls.
 - **Link previews.** Every page shares with a 1200×630 image: a branded AE86
-  card for the site (`src/app/opengraph-image.tsx`) and, for each car, its
+  card for the site (`src/app/[lang]/opengraph-image.tsx`) and, for each car, its
   cover photo with name, year, mileage, gearbox and price or "Sold"
-  (`src/app/cars/[slug]/opengraph-image.tsx`). They are rendered once at build
+  (`src/app/[lang]/cars/[slug]/opengraph-image.tsx`). They are rendered once at build
   time as small JPEGs (~50–90 KB) because WhatsApp skips heavy images.
 - **Structured data.** JSON-LD for the dealer (`AutoDealer`, every page) and
   a breadcrumb on car pages. Real listings also get a `Car` schema with the
@@ -218,7 +237,8 @@ To use your own photo:
 
 ```
 src/
-  app/                 routes (home, collection, cars/[slug], about, contact), sitemap, robots
+  app/[lang]/          every page, in English (/en, served without prefix) and Indonesian (/id)
+  app/                 sitemap, robots, icon, global CSS
   components/
     layout/            Navbar, MobileMenu, Footer, LanguageToggle, FloatingWhatsApp
     intro/             CinematicIntro
@@ -230,7 +250,7 @@ src/
     ui/                Button, Container, SectionHeading, PageHeader, Select, Reveal, icons
   config/site.ts       contact details and media paths
   data/                vehicles.ts, categories.ts
-  i18n/                dictionary (EN/ID) and language store
+  i18n/                dictionary (EN/ID), language context, URL helpers, page metadata
   lib/                 whatsapp, formatCurrency, filters, hooks, scroll lock, intro state
   types/vehicle.ts
 public/

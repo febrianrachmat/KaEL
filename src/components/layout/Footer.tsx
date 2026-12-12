@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocaleLink";
 import { MapPin, Phone, Clock } from "lucide-react";
 import { navLinks, siteConfig } from "@/config/site";
 import { useDictionary, useLocale } from "@/i18n/locale-store";

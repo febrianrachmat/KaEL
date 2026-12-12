@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocaleLink";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Check, Plus, X } from "lucide-react";
 import { getVehicleBySlug } from "@/data/vehicles";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocaleLink";
 import { ArrowUpRight, Eye } from "lucide-react";
 import { useDictionary } from "@/i18n/locale-store";
 import type { Vehicle } from "@/types/vehicle";

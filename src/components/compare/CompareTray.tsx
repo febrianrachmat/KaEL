@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocaleLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Plus, X } from "lucide-react";
 import { getVehicleBySlug } from "@/data/vehicles";
 import { useDictionary } from "@/i18n/locale-store";
+import { stripLocale } from "@/i18n/paths";
 import {
   COMPARE_FULL_EVENT,
   COMPARE_MAX,
@@ -33,7 +34,7 @@ export function CompareTray() {
   const selected = useCompare()
     .map(getVehicleBySlug)
     .filter((v): v is Vehicle => Boolean(v));
-  const visible = selected.length > 0 && pathname !== "/compare";
+  const visible = selected.length > 0 && stripLocale(pathname).path !== "/compare";
   const [fullNotice, setFullNotice] = useState(false);
 
   useEffect(() => {

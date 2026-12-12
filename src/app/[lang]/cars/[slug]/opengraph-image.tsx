@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getVehicleBySlug, vehicles } from "@/data/vehicles";
-import { dictionaries } from "@/i18n/dictionary";
+import { dictionaries, type Locale } from "@/i18n/dictionary";
+import { isLocale } from "@/i18n/paths";
 import { formatMileage, formatRupiah } from "@/lib/formatCurrency";
 import { siteConfig } from "@/config/site";
 import { toJpeg, loadOgFonts, og, ogContentType, ogSize, OgWordmark, publicImageDataUrl } from "@/lib/og";
@@ -13,17 +14,16 @@ export function generateStaticParams() {
   return vehicles.map((v) => ({ slug: v.slug }));
 }
 
-const t = dictionaries.en;
-
 /** Per-car link preview: cover photo with name, key facts and price. */
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  return new Response(await render(slug), { headers: { "Content-Type": contentType } });
+export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
+  return new Response(await render(slug, isLocale(lang) ? lang : "en"), { headers: { "Content-Type": contentType } });
 }
 
 /** Rendered once per car at build time and cached. */
-async function render(slug: string): Promise<Uint8Array<ArrayBuffer>> {
+async function render(slug: string, locale: Locale): Promise<Uint8Array<ArrayBuffer>> {
   "use cache";
+  const t = dictionaries[locale];
   const vehicle = getVehicleBySlug(slug);
   const fonts = await loadOgFonts();
 

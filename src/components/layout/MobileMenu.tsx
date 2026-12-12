@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocaleLink";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
@@ -13,6 +13,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/components/ui/cn";
 import { LanguageToggle } from "./LanguageToggle";
+import { isActivePath } from "@/i18n/paths";
 
 type Props = {
   open: boolean;
@@ -92,7 +93,7 @@ function MenuLinks({ onClose }: { onClose: () => void }) {
   return (
     <ul className="flex flex-col gap-2">
       {navLinks.map((link, i) => {
-        const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+        const active = isActivePath(pathname, link.href);
         return (
           <motion.li
             key={link.href}

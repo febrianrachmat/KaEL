@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocaleLink";
 import { ArrowRight, Check, ChevronRight, Repeat } from "lucide-react";
 import { getRelatedVehicles } from "@/data/vehicles";
 import { useDictionary } from "@/i18n/locale-store";

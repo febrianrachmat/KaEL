@@ -1,19 +1,27 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
+import { dictionaries, locales, type Locale } from "@/i18n/dictionary";
+import { isLocale } from "@/i18n/paths";
 import { toJpeg, loadOgFonts, og, ogContentType, ogSize, OgWordmark, publicImageDataUrl } from "@/lib/og";
 
 export const alt = `${siteConfig.name}. ${siteConfig.tagline}`;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
 export const size = ogSize;
 export const contentType = ogContentType;
 
 /** Default link preview: the AE86 in the dark showroom with the tagline. */
-export default async function Image() {
-  return new Response(await render(), { headers: { "Content-Type": contentType } });
+export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return new Response(await render(isLocale(lang) ? lang : "en"), { headers: { "Content-Type": contentType } });
 }
 
 /** Rendered once at build time and cached. */
-async function render(): Promise<Uint8Array<ArrayBuffer>> {
+async function render(locale: Locale): Promise<Uint8Array<ArrayBuffer>> {
   "use cache";
+  const t = dictionaries[locale];
   const [fonts, car] = await Promise.all([loadOgFonts(), publicImageDataUrl(siteConfig.media.heroCar.src, 1400)]);
 
   const image = new ImageResponse(
@@ -75,7 +83,7 @@ async function render(): Promise<Uint8Array<ArrayBuffer>> {
             <span>HAS A STORY.</span>
           </div>
           <div style={{ display: "flex", marginTop: 30, fontFamily: "Manrope", fontSize: 24, color: og.muted, lineHeight: 1.4 }}>
-            {siteConfig.positioning}
+            {locale === "id" ? t.hero.support.split(". ")[0] + "." : siteConfig.positioning}
           </div>
         </div>
 
@@ -92,7 +100,7 @@ async function render(): Promise<Uint8Array<ArrayBuffer>> {
             color: og.gold,
           }}
         >
-          CURATED USED CARS · WHATSAPP INQUIRIES
+          {t.seo.ogStrap}
         </div>
       </div>
     ),

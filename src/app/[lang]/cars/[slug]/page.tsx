@@ -4,6 +4,9 @@ import { Suspense } from "react";
 import { getVehicleBySlug, vehicles } from "@/data/vehicles";
 import { formatRupiah } from "@/lib/formatCurrency";
 import { vehicleDisplayName } from "@/lib/whatsapp";
+import { dictionaries } from "@/i18n/dictionary";
+import { resolveLocale } from "@/i18n/metadata";
+import { ogLocale, pageAlternates } from "@/i18n/paths";
 import { Container } from "@/components/ui/Container";
 import { VehicleDetail } from "@/components/vehicles/VehicleDetail";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -13,18 +16,28 @@ export function generateStaticParams() {
   return vehicles.map((v) => ({ slug: v.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/cars/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/cars/[slug]">): Promise<Metadata> {
+  const locale = await resolveLocale(params);
   const { slug } = await params;
+  const t = dictionaries[locale];
   const vehicle = getVehicleBySlug(slug);
-  if (!vehicle) return { title: "Vehicle not found" };
+  if (!vehicle) return { title: t.notFound.title };
   const name = vehicleDisplayName(vehicle);
-  const description = `${name} · ${formatRupiah(vehicle.price, "Price on request")}. ${vehicle.description.en}`;
-  const path = `/cars/${vehicle.slug}`;
+  const price = vehicle.status === "sold" ? t.vehicle.status.sold : formatRupiah(vehicle.price, t.vehicle.priceOnRequest);
+  const description = t.seo.car(name, price, vehicle.description[locale]);
+  const alternates = pageAlternates(`/cars/${vehicle.slug}`, locale);
   return {
     title: name,
     description,
-    alternates: { canonical: path },
-    openGraph: { title: `${name} · KaEL Motors`, description, type: "website", url: path, siteName: "KaEL Motors" },
+    alternates,
+    openGraph: {
+      title: `${name} · KaEL Motors`,
+      description,
+      type: "website",
+      url: alternates.canonical,
+      siteName: "KaEL Motors",
+      locale: ogLocale[locale],
+    },
   };
 }
 
@@ -32,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/cars/[slug]">): P
  * The slug is read inside a Suspense boundary so the page shell can be shared
  * across links (instant navigations). Every slug is still prerendered at build.
  */
-export default function CarPage({ params }: PageProps<"/cars/[slug]">) {
+export default function CarPage({ params }: PageProps<"/[lang]/cars/[slug]">) {
   return (
     <Suspense fallback={<DetailSkeleton />}>
       <CarContent params={params} />
@@ -40,14 +53,15 @@ export default function CarPage({ params }: PageProps<"/cars/[slug]">) {
   );
 }
 
-async function CarContent({ params }: { params: PageProps<"/cars/[slug]">["params"] }) {
+async function CarContent({ params }: { params: PageProps<"/[lang]/cars/[slug]">["params"] }) {
+  const locale = await resolveLocale(params);
   const { slug } = await params;
   const vehicle = getVehicleBySlug(slug);
   if (!vehicle) notFound();
-  const listing = vehicleJsonLd(vehicle);
+  const listing = vehicleJsonLd(vehicle, locale);
   return (
     <>
-      <JsonLd data={vehicleBreadcrumbJsonLd(vehicle)} />
+      <JsonLd data={vehicleBreadcrumbJsonLd(vehicle, locale)} />
       {listing && <JsonLd data={listing} />}
       <VehicleDetail vehicle={vehicle} />
     </>

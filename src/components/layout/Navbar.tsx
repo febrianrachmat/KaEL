@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocaleLink";
 import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
 import { Menu } from "lucide-react";
 import { navLinks } from "@/config/site";
 import { useDictionary } from "@/i18n/locale-store";
+import { isActivePath } from "@/i18n/paths";
 import { useScrolledPast } from "@/lib/hooks";
 import { generalInquiryUrl } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
@@ -15,10 +16,6 @@ import { cn } from "@/components/ui/cn";
 import { LanguageToggle } from "./LanguageToggle";
 import { MobileMenu } from "./MobileMenu";
 
-export function isActivePath(pathname: string | null, href: string) {
-  if (!pathname) return false;
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
-}
 
 function DesktopLinks({ pathname }: { pathname: string | null }) {
   const t = useDictionary();
