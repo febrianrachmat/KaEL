@@ -13,10 +13,10 @@ import { cn } from "@/components/ui/cn";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Total length of the sequence, in seconds. */
-const DURATION = 5.6;
-const FADE_MS = 900;
+const DURATION = 3.4;
+const FADE_MS = 700;
 /** Start anyway if the photo is slow to arrive. */
-const MAX_WAIT_MS = 1800;
+const MAX_WAIT_MS = 1200;
 
 const car = siteConfig.media.heroCar;
 
@@ -64,8 +64,8 @@ function IntroSequence() {
   useEffect(() => {
     if (!started) return;
     const timers = [
-      window.setTimeout(() => setStage(1), 2.6 * 1000),
-      window.setTimeout(() => setStage(2), 3.3 * 1000),
+      window.setTimeout(() => setStage(1), 1.3 * 1000),
+      window.setTimeout(() => setStage(2), 1.7 * 1000),
       window.setTimeout(() => finish(), DURATION * 1000 - FADE_MS),
     ];
     return () => timers.forEach(window.clearTimeout);
@@ -106,7 +106,7 @@ function IntroSequence() {
               key="wordmark"
               initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 1.2, ease: EASE }}
+              transition={{ duration: 0.9, ease: EASE }}
               className="text-[1.6rem] sm:text-[2.2rem]"
             >
               <Wordmark />
@@ -117,7 +117,7 @@ function IntroSequence() {
               key="tagline"
               initial={{ opacity: 0, letterSpacing: "0.5em" }}
               animate={{ opacity: 1, letterSpacing: "0.32em" }}
-              transition={{ duration: 1.4, ease: EASE }}
+              transition={{ duration: 1.0, ease: EASE }}
               className="font-sans text-[0.7rem] font-semibold uppercase text-gold sm:text-xs"
             >
               {siteConfig.tagline}
@@ -148,7 +148,7 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
           // so browsers count it as the page's main image right away.
           initial={{ scale: 1.08, filter: "brightness(0)" }}
           animate={started ? { scale: 1, filter: "brightness(1)" } : {}}
-          transition={{ duration: 2.6, delay: 1.0, ease: EASE }}
+          transition={{ duration: 1.6, delay: 0.4, ease: EASE }}
           className="absolute inset-0"
         >
           <Image
@@ -165,7 +165,7 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
             aria-hidden
             initial={{ backgroundPosition: "160% 0" }}
             animate={started ? { backgroundPosition: "-60% 0" } : {}}
-            transition={{ duration: 2.4, delay: 1.3, ease: EASE }}
+            transition={{ duration: 1.5, delay: 0.6, ease: EASE }}
             className="absolute inset-0 mix-blend-soft-light [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [background-size:250%_100%] [background-repeat:no-repeat] bg-[linear-gradient(105deg,transparent_35%,rgba(255,250,240,0.95)_48%,transparent_61%)]"
             style={{ WebkitMaskImage: `url(${car.mask})`, maskImage: `url(${car.mask})` }}
           />
@@ -178,7 +178,7 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
             aria-hidden
             initial={{ opacity: 0 }}
             animate={started ? { opacity: [0, 1, 0.15, 1, 0.9, 0] } : {}}
-            transition={{ duration: 3.2, delay: 0.2 + i * 0.06, times: [0, 0.12, 0.2, 0.32, 0.7, 1], ease: "easeInOut" }}
+            transition={{ duration: 1.9, delay: 0.1 + i * 0.05, times: [0, 0.12, 0.2, 0.32, 0.7, 1], ease: "easeInOut" }}
             className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#ffe2b0_0%,rgba(255,170,70,0.75)_18%,rgba(255,140,40,0.22)_45%,transparent_70%)]"
             style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.size}%`, aspectRatio: "1" }}
           />
@@ -190,7 +190,7 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
         aria-hidden
         initial={{ opacity: 0 }}
         animate={started ? { opacity: 1 } : {}}
-        transition={{ duration: 2.4, delay: 1.4, ease: EASE }}
+        transition={{ duration: 1.5, delay: 0.6, ease: EASE }}
         className="absolute inset-x-[10%] top-[60%] h-[22%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(184,154,104,0.18)_0%,transparent_70%)] blur-2xl"
       />
     </div>
