@@ -6,6 +6,8 @@ import { getVehicleBySlug, vehicles } from "@/data/vehicles";
 import { useDictionary } from "@/i18n/locale-store";
 import { formatMileage, formatNumber } from "@/lib/formatCurrency";
 import { tradeInUrl, vehicleDisplayName } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
+import { useLocale } from "@/i18n/locale-store";
 import type { Transmission } from "@/types/vehicle";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
@@ -31,6 +33,7 @@ type Errors = { car?: string; year?: string };
  */
 export function TradeInForm() {
   const t = useDictionary();
+  const locale = useLocale();
   const id = useId();
   const params = useSearchParams();
   const [target, setTarget] = useState(() => {
@@ -68,6 +71,7 @@ export function TradeInForm() {
       target: targetVehicle ? vehicleDisplayName(targetVehicle) : null,
       name,
     });
+    trackEvent("Trade-in Submitted", { target: target || "none", lang: locale });
     const tab = window.open(url, "_blank");
     if (tab) tab.opener = null;
     else window.location.href = url;

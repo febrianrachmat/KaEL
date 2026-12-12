@@ -60,7 +60,7 @@ export function ContactView() {
     <>
       <PageHeader eyebrow={t.contact.eyebrow} title={t.headlines.contact} support={t.contact.support} />
 
-      <Container className="py-20 sm:py-28">
+      <Container data-placement="contact-page" className="py-20 sm:py-28">
         {/* Primary channel */}
         <Reveal>
           <a

@@ -11,7 +11,7 @@ import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 export function ContactCTA() {
   const t = useDictionary();
   return (
-    <section aria-labelledby="cta-title" className="grain relative isolate overflow-hidden border-t border-line bg-obsidian py-32 sm:py-44">
+    <section data-placement="home-cta" aria-labelledby="cta-title" className="grain relative isolate overflow-hidden border-t border-line bg-obsidian py-32 sm:py-44">
       <div aria-hidden className="absolute inset-0 -z-10 opacity-35">
         <Image src="/images/teaser-poster.svg" alt="" fill unoptimized sizes="100vw" className="object-cover" />
       </div>

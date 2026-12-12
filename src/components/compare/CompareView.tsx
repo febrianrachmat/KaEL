@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "@/components/ui/LocaleLink";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { ArrowUpRight, Check, Plus, X } from "lucide-react";
 import { getVehicleBySlug } from "@/data/vehicles";
 import { useDictionary, useLocale } from "@/i18n/locale-store";
@@ -46,7 +47,7 @@ export function CompareView() {
   return (
     <>
       <PageHeader eyebrow={t.compare.eyebrow} title={t.headlines.compare} support={t.compare.support} />
-      <Container className="py-14 sm:py-20">
+      <Container data-placement="compare" className="py-14 sm:py-20">
         {!isClient ? (
           <div aria-hidden className="h-96 animate-pulse bg-graphite/60" />
         ) : list.length === 0 ? (
@@ -83,6 +84,13 @@ type Row = {
 function CompareTable({ list }: { list: Vehicle[] }) {
   const t = useDictionary();
   const locale = useLocale();
+
+  // Count each visit to a full comparison once (not every removal).
+  const ready = list.length >= 2;
+  useEffect(() => {
+    if (ready) trackEvent("Compare Opened", { cars: list.length, lang: locale });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
+  }, [ready]);
   const empty = COMPARE_MAX - list.length;
 
   const priceBest = bestIndex(
@@ -229,6 +237,7 @@ function CompareTable({ list }: { list: Vehicle[] }) {
                   <div className="flex flex-col gap-3">
                     <a
                       href={vehicleInquiryUrl(t.whatsapp, v)}
+                      data-car={v.slug}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold transition-colors hover:text-gold-soft"

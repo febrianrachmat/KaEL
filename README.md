@@ -230,6 +230,13 @@ To use your own photo:
   (`src/components/trade-in`) checks the brand/model and year, then opens
   WhatsApp with the details written out; the visitor sends the photos in that
   chat. Wording lives under `tradeIn` and `whatsapp.tradeIn` in the dictionary.
+- **Analytics.** Vercel Web Analytics and Speed Insights, loaded only when
+  deployed on Vercel. Enable both in the Vercel project (Analytics and Speed
+  Insights tabs). A single click listener (`src/components/analytics/ClickTracker.tsx`)
+  records WhatsApp, phone, Instagram and Maps clicks with where they happened;
+  trade-in submissions, comparisons and language switches are tracked too.
+  Event list: `src/lib/analytics.ts`. No personal data is sent. Custom events
+  need a Vercel plan that includes them (Pro); page views work on every plan.
 - **Accessibility.** Semantic landmarks, skip link, visible focus, labelled
   controls, focus-trapped dialogs, `prefers-reduced-motion` support.
 

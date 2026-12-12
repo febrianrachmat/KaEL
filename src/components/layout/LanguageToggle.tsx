@@ -7,6 +7,7 @@ import { locales, type Locale } from "@/i18n/dictionary";
 import { useDictionary, useLocale } from "@/i18n/locale-store";
 import { LOCALE_STORAGE_KEY, localizePath, stripLocale } from "@/i18n/paths";
 import { cn } from "@/components/ui/cn";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * EN | ID switch. Each option is a real link to the same page in the other
@@ -44,6 +45,7 @@ function Options({ path }: { path: string | null }) {
       // storage unavailable: the link still works
     }
     if (code === current) return e.preventDefault();
+    trackEvent("Language Switched", { to: code, page: stripLocale(window.location.pathname).path });
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     // Keep filters and scroll position when switching language.
     e.preventDefault();

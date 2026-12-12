@@ -60,7 +60,7 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
           </div>
 
           {/* Summary */}
-          <aside className="lg:col-span-5">
+          <aside data-placement="car-detail" className="lg:col-span-5">
             <div className="lg:sticky lg:top-[calc(var(--nav-height)+2rem)]">
               <div className="flex items-center justify-between gap-4">
                 <p className="eyebrow">{vehicle.brand}</p>
@@ -106,7 +106,7 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
               {sold && <p className="mt-8 text-sm italic leading-relaxed text-ivory/60">{t.detail.soldNote}</p>}
 
               <div className="mt-8 flex flex-col gap-3">
-                <ButtonLink href={text.whatsappUrl} variant="gold" size="lg">
+                <ButtonLink href={text.whatsappUrl} data-car={vehicle.slug} variant="gold" size="lg">
                   <WhatsAppIcon className="size-5" />
                   {sold ? t.detail.askSimilar : t.vehicle.inquire}
                 </ButtonLink>

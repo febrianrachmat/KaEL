@@ -11,6 +11,9 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Providers } from "@/components/providers/Providers";
 import { CompareTray } from "@/components/compare/CompareTray";
+import { ClickTracker } from "@/components/analytics/ClickTracker";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { dealerJsonLd } from "@/lib/structuredData";
 import "../globals.css";
@@ -98,9 +101,17 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             <Suspense fallback={null}>
               <CompareTray />
             </Suspense>
+            <ClickTracker />
           </Providers>
         </LocaleProvider>
         <JsonLd data={dealerJsonLd(lang)} />
+        {/* Only on Vercel, where the /_vercel/insights endpoints exist. */}
+        {process.env.VERCEL && (
+          <Suspense fallback={null}>
+            <Analytics />
+            <SpeedInsights />
+          </Suspense>
+        )}
       </body>
     </html>
   );

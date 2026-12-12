@@ -1,8 +1,9 @@
 "use client";
 
 import { Check, Plus } from "lucide-react";
-import { useDictionary } from "@/i18n/locale-store";
+import { useDictionary, useLocale } from "@/i18n/locale-store";
 import { toggleCompare, useCompare } from "@/lib/compareStore";
+import { trackEvent } from "@/lib/analytics";
 import { vehicleDisplayName } from "@/lib/whatsapp";
 import type { Vehicle } from "@/types/vehicle";
 import { buttonClasses } from "@/components/ui/Button";
@@ -18,7 +19,12 @@ type Props = {
 /** Adds a car to, or removes it from, the compare list. */
 export function CompareToggle({ vehicle, variant = "chip", className }: Props) {
   const t = useDictionary();
+  const locale = useLocale();
   const selected = useCompare().includes(vehicle.slug);
+  const toggle = () => {
+    const changed = toggleCompare(vehicle.slug);
+    if (changed && !selected) trackEvent("Compare Added", { car: vehicle.slug, lang: locale });
+  };
   const Icon = selected ? Check : Plus;
 
   if (variant === "button") {
@@ -26,7 +32,7 @@ export function CompareToggle({ vehicle, variant = "chip", className }: Props) {
       <button
         type="button"
         aria-pressed={selected}
-        onClick={() => toggleCompare(vehicle.slug)}
+        onClick={toggle}
         className={buttonClasses("outline", "lg", cn(selected && "border-gold text-gold", className))}
       >
         <Icon aria-hidden className="size-4" strokeWidth={1.6} />
@@ -40,7 +46,7 @@ export function CompareToggle({ vehicle, variant = "chip", className }: Props) {
       type="button"
       aria-pressed={selected}
       aria-label={t.compare.toggle(vehicleDisplayName(vehicle))}
-      onClick={() => toggleCompare(vehicle.slug)}
+      onClick={toggle}
       className={cn(
         "inline-flex h-8 items-center gap-1.5 px-2.5 text-[0.58rem] font-semibold uppercase tracking-[0.2em] backdrop-blur transition-colors duration-300",
         selected
