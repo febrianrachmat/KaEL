@@ -15,14 +15,16 @@ const ratio = car.width / car.height;
 
 /**
  * Sizes shared by the giant word and the car, so the car always overlaps the
- * lower half of the word and the whole hero fits one screen on desktop.
+ * lower half of the word. The word also shrinks on short screens (laptops with
+ * display scaling), and the car never gets smaller than 26rem wide: on a very
+ * short screen the hero grows a little past the fold instead.
  *  --word: font size of the word behind the car
  *  --overlap: how far down the word the car starts (share of the font size)
  *  --car:  car width, capped by the screen width and the height left over
  */
 const stageVars = {
-  "--word": "clamp(7rem, 29vw, 21rem)",
-  "--car": `min(94vw, 64rem, calc((100svh - 21.5rem - var(--word) * var(--overlap)) * ${ratio.toFixed(3)}))`,
+  "--word": "clamp(5.5rem, min(29vw, 32svh), 21rem)",
+  "--car": `min(94vw, 64rem, max(26rem, calc((100svh - 21.5rem - var(--word) * var(--overlap)) * ${ratio.toFixed(3)})))`,
 } as CSSProperties;
 
 type Spec = { label: string; value: string; detail: string };
@@ -49,7 +51,7 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-obsidian pt-[var(--nav-height)] lg:h-[100svh] lg:min-h-[680px]"
+      className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-obsidian pt-[var(--nav-height)]"
     >
       <Backdrop />
 
