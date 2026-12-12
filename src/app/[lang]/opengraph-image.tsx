@@ -22,7 +22,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
 async function render(locale: Locale): Promise<Uint8Array<ArrayBuffer>> {
   "use cache";
   const t = dictionaries[locale];
-  const [fonts, car] = await Promise.all([loadOgFonts(), publicImageDataUrl(siteConfig.media.heroCar.src, 1400)]);
+  const [fonts, car] = await Promise.all([loadOgFonts(), publicImageDataUrl(siteConfig.media.ogCar, 1400)]);
 
   const image = new ImageResponse(
     (

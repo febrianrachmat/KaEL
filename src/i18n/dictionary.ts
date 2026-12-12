@@ -36,14 +36,19 @@ const en = {
     skip: "Skip intro",
   },
   hero: {
-    eyebrow: "KaEL Motors · Showroom",
     support:
       "From everyday drives to timeless classics. Discover a car that tells your story.",
     primary: "Explore Collection",
     secondary: "Discover Our Story",
-    scroll: "Scroll",
-    mascot: "Toyota AE86 Trueno · our signature",
-    carAlt: "A white and black Toyota AE86 Sprinter Trueno, the KaEL Motors signature car.",
+    mascot: "Toyota AE86 Sprinter Trueno · our signature",
+    carAlt: "A black Toyota AE86 Sprinter Trueno GT-APEX, the KaEL Motors signature car.",
+    specsLabel: "The AE86 at a glance",
+    specs: [
+      { label: "Engine", value: "1.6 L 4A-GE", detail: "Twin-cam, 16 valves" },
+      { label: "Layout", value: "Front engine", detail: "Rear-wheel drive" },
+      { label: "Gearbox", value: "5-speed", detail: "Manual" },
+      { label: "Era", value: "1983 – 1987", detail: "Made in Japan" },
+    ],
   },
   credits: {
     eyebrow: "Sources",
@@ -392,14 +397,19 @@ const id: Dictionary = {
     skip: "Lewati intro",
   },
   hero: {
-    eyebrow: "KaEL Motors · Showroom",
     support:
       "Dari mobil harian hingga klasik abadi. Temukan mobil yang menceritakan kisah Anda.",
     primary: "Jelajahi Koleksi",
     secondary: "Kenali Kisah Kami",
-    scroll: "Gulir",
-    mascot: "Toyota AE86 Trueno · ikon kami",
-    carAlt: "Toyota AE86 Sprinter Trueno putih-hitam, mobil ikonik KaEL Motors.",
+    mascot: "Toyota AE86 Sprinter Trueno · ikon kami",
+    carAlt: "Toyota AE86 Sprinter Trueno GT-APEX hitam, mobil ikonik KaEL Motors.",
+    specsLabel: "Sekilas tentang AE86",
+    specs: [
+      { label: "Mesin", value: "1.6 L 4A-GE", detail: "DOHC, 16 katup" },
+      { label: "Tata letak", value: "Mesin depan", detail: "Penggerak roda belakang" },
+      { label: "Transmisi", value: "5 percepatan", detail: "Manual" },
+      { label: "Era", value: "1983 – 1987", detail: "Buatan Jepang" },
+    ],
   },
   credits: {
     eyebrow: "Sumber",

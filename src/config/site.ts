@@ -66,24 +66,28 @@ export const siteConfig = {
 
     /**
      * Hero photo of the Toyota AE86 Trueno, used on the homepage and in the intro.
-     * Use a cut-out (transparent background) PNG or WebP with the car facing left.
+     * Use a cut-out (transparent background) PNG or WebP, 3/4 front view.
      * Update width/height to the new file's pixel size when replacing it.
      */
     heroCar: {
-      src: "/images/ae86-trueno.webp",
+      src: "/images/ae86-trueno-gt-apex.webp",
       width: 2400,
-      height: 1326,
+      height: 1303,
+      /** Large word set behind the car in the hero. */
+      word: "Trueno",
       /**
        * Small white silhouette with the same outline (alpha only), used to clip
-       * light effects to the car. Regenerate it when replacing the photo:
-       * resize to 1000px wide and keep only the alpha channel.
+       * the intro's light sweep to the car. Regenerate it when replacing the
+       * photo: resize to 1000px wide and keep only the alpha channel.
        */
-      mask: "/images/ae86-trueno-mask.webp",
+      mask: "/images/ae86-trueno-gt-apex-mask.webp",
       /** Same value in the intro and the hero so the photo downloads once. */
       sizes: "(min-width: 1200px) 1100px, 100vw",
       /** Source of the current photo (CC0 public domain, no attribution required). */
-      source: "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Sprinter_Trueno_GT_APEX_(22010314081).jpg",
+      source: "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Sprinter_Trueno_3door_GT_APEX_(No.67)_(23101509432).jpg",
     },
+    /** White-and-black AE86 used on the link-preview card (reads better on a dark card). */
+    ogCar: "/images/ae86-trueno.webp",
   },
 } as const;
 

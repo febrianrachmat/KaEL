@@ -123,15 +123,6 @@ html[data-intro="seen"] [data-intro-overlay] {
   }
 }
 
-@keyframes scroll-cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -143,29 +134,6 @@ html[data-intro="seen"] [data-intro-overlay] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* Hero: light sweep across the car, clipped to the photo's alpha channel */
-.hero-sheen {
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-position: center bottom;
-  mask-position: center bottom;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 250, 240, 0.9) 48%, transparent 61%) no-repeat;
-  background-size: 250% 100%;
-  background-position: 150% 0;
-  animation: hero-sheen 9s cubic-bezier(0.22, 1, 0.36, 1) 2.2s infinite;
-}
-
-@keyframes hero-sheen {
-  0% { background-position: 150% 0; }
-  28%, 100% { background-position: -60% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-sheen { animation: none; display: none; }
 }
 
 /* Room for the compare bar at the bottom of the screen. */

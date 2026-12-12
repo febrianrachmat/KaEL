@@ -23,7 +23,7 @@ const car = siteConfig.media.heroCar;
 /**
  * Fullscreen opening sequence, shown once per browser session on the homepage.
  *
- * In complete darkness the AE86's amber parking lights blink awake, a studio
+ * In complete darkness the AE86's amber indicators blink awake, a studio
  * light sweeps across and reveals the car, then the wordmark and tagline
  * arrive. Skippable at any time (button or Escape). Disabled for reduced motion.
  */
@@ -142,7 +142,10 @@ function IntroSequence() {
 function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      <div className="relative aspect-[2400/1326] w-[min(92vw,1100px)] -translate-y-[6vh]">
+      <div
+        className="relative w-[min(92vw,1100px)] -translate-y-[6vh]"
+        style={{ aspectRatio: `${car.width} / ${car.height}` }}
+      >
         <motion.div
           // No opacity fade: the photo is painted (in darkness) from the first frame,
           // so browsers count it as the page's main image right away.
@@ -199,7 +202,7 @@ function Scene({ started, onLoad }: { started: boolean; onLoad: () => void }) {
 
 /** Positions of the front indicators in the photo, as % of the image box. */
 const LIGHTS = [
-  { x: 30.5, y: 70, size: 12 },
-  { x: 17.5, y: 79, size: 8 },
-  { x: 3, y: 60, size: 7 },
+  { x: 69.4, y: 75.3, size: 9 },
+  { x: 56.1, y: 64.7, size: 7 },
+  { x: 96.3, y: 62.0, size: 7 },
 ];
